@@ -4,7 +4,7 @@ public class TargetDataManager : MonoBehaviour
 {
     [SerializeField] private TargetDatabase targetDatabase;
 
-    public TargetData GetTargetById(int id)
+    public TargetData GetTargetById(long id)
     {
         foreach (var target in targetDatabase.AllTargetData)
         {

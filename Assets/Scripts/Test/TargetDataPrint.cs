@@ -4,6 +4,8 @@ using UnityEngine;
 public class TargetDataPrint : MonoBehaviour
 {
     [SerializeField] private TargetDataManager targetDataManager;
+    [SerializeField] private long testId = 1; // テスト用のID
+
 
     [SerializeField] private TMP_Text nameText;
     [SerializeField] private TMP_Text ageText;
@@ -28,7 +30,7 @@ public class TargetDataPrint : MonoBehaviour
 
     void Start()
     {
-        int targetId = 1; // 取得したいターゲットのIDを指定
+        long targetId = testId; // 取得したいターゲットのIDを指定
         if (targetDataManager != null)
         {
             var targetData = targetDataManager.GetTargetById(targetId);
@@ -50,30 +52,54 @@ public class TargetDataPrint : MonoBehaviour
                 workingHoursText.text = declaredProfile.WorkingHours.ToString("F2") + "時間";
                 sleepingHoursText.text = declaredProfile.SleepingHours.ToString("F2") + "時間";
                 goodMagicTypeText.text = declaredProfile.GoodMagicType.ToString();
-                magicCountsText.text = "";
-                for (int i = 0; i < declaredProfile.MagicCounts.Count; i++)
+                
+                if (declaredProfile.MagicCounts == null || declaredProfile.MagicCounts.Count == 0)
                 {
-                    magicCountsText.text += declaredProfile.MagicCounts[i].Type.ToString() + ": " + declaredProfile.MagicCounts[i].Count.ToString() + "\n";
+                    magicCountsText.text = "なし";
                 }
-                magicCountsText.text = magicCountsText.text.TrimEnd('\n'); // 最後の改行を削除
+                else
+                {
+                    magicCountsText.text = "";
+                    for (int i = 0; i < declaredProfile.MagicCounts.Count; i++)
+                    {
+                        magicCountsText.text += declaredProfile.MagicCounts[i].Type.ToString() + ": " + declaredProfile.MagicCounts[i].Count.ToString() + "\n";
+                    }
+                    magicCountsText.text = magicCountsText.text.TrimEnd('\n'); // 最後の改行を削除
+                }
 
                 postsText.text = declaredProfile.Posts.ToString();
                 mileageText.text = declaredProfile.Mileage.ToString("F2");
-                partyMembersText.text = "";
-                for (int i = 0; i < declaredProfile.PartyMembers.Count; i++)
+                
+                if (declaredProfile.PartyMembers == null || declaredProfile.PartyMembers.Count == 0)
                 {
-                    partyMembersText.text += declaredProfile.PartyMembers[i].Job.ToString() + " (" + declaredProfile.PartyMembers[i].Gender.ToString() + ")\n";
+                    partyMembersText.text = "なし";
                 }
-                partyMembersText.text = partyMembersText.text.TrimEnd('\n'); // 最後の改行を削除
+                else
+                {
+                    partyMembersText.text = "";
+                    for (int i = 0; i < declaredProfile.PartyMembers.Count; i++)
+                    {
+                        partyMembersText.text += declaredProfile.PartyMembers[i].Job.ToString() + " (" + declaredProfile.PartyMembers[i].Gender.ToString() + ")\n";
+                    }
+                    partyMembersText.text = partyMembersText.text.TrimEnd('\n'); // 最後の改行を削除
+                }
 
                 jobText.text = declaredProfile.Job.ToString();
                 earnMoneyText.text = declaredProfile.EarnMoney.ToString("F2") + "万円";
-                outlaysText.text = "";
-                for (int i = 0; i < declaredProfile.Outlays.Count; i++)
+                
+                if (declaredProfile.Outlays == null || declaredProfile.Outlays.Count == 0)
                 {
-                    outlaysText.text += declaredProfile.Outlays[i] + "\n";
+                    outlaysText.text = "なし";
                 }
-                outlaysText.text = outlaysText.text.TrimEnd('\n'); // 最後の改行を削除
+                else
+                {
+                    outlaysText.text = "";
+                    for (int i = 0; i < declaredProfile.Outlays.Count; i++)
+                    {
+                        outlaysText.text += declaredProfile.Outlays[i] + "\n";
+                    }
+                    outlaysText.text = outlaysText.text.TrimEnd('\n'); // 最後の改行を削除
+                }
             }
         }
         else

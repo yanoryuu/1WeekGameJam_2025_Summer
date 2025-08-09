@@ -1,55 +1,102 @@
 using System.Collections.Generic;
-using Unity.VisualScripting;
+using UnityEngine;
 
 [System.Serializable]
 public class Profile
 {
+    /* 定数 */
+    const int MaxMagicCounts = 3;
+    const int MaxPartyMembers = 3;
+    const int MaxOutlays = 12;
+
     /* 基本情報 */
-    public string Name { get; private set; }
-    public int Age { get; private set; }
-    public Gender Gender { get; private set; }
-    public Species Species { get; private set; }
-    public bool HaveSpouse { get; private set; }
-    public int Followers { get; private set; }
-    public float FuelEfficiency { get; private set; }
-    public float BasicSalary { get; private set; }
+    [SerializeField] private string name;
+    [SerializeField] private int age;
+    [SerializeField] private Gender gender;
+    [SerializeField] private Species species;
+    [SerializeField] private bool haveSpouse;
+    [SerializeField] private int followers;
+    [SerializeField] private float fuelEfficiency;
+    [SerializeField] private float basicSalary;
 
     /* 申告情報 */
-    public float WorkingHours { get; private set; }
-    public float SleepingHours { get; private set; }
-    public MagicType GoodMagicType { get; private set; }
-    public List<MagicCount> MagicCounts { get; private set; } // 最大で3つまでしか格納しないようにする
-    public int Posts { get; private set; }
-    public List<PartyMember> PartyMembers { get; private set; }
-    public JobType Job { get; private set; }
-    public float EarnMoney { get; private set; }
-    public List<string> Outlays { get; private set; } // 経費購入のリスト
+    [SerializeField] private float workingHours;
+    [SerializeField] private float sleepingHours;
+    [SerializeField] private MagicType goodMagicType;
+    [SerializeField] private List<MagicCount> magicCounts; // 最大で3つまで
+    [SerializeField] private int posts;
+    [SerializeField] private List<PartyMember> partyMembers; // 最大で3人まで
+    [SerializeField] private JobType job;
+    [SerializeField] private float earnMoney;
+    [SerializeField] private List<string> outlays; // 経費購入のリスト
 
-    /* 初期化 */
-    public Profile(string name, int age, Gender gender, Species species, bool haveSpouse, int followers, float fuelEfficiency, float basicSalary,
-                    float workingHours, float sleepingHours, MagicType goodMagicType, List<MagicCount> magicCounts,
-                    int posts, List<PartyMember> partyMembers, JobType job, float earnMoney, List<string> outlays)
+    /* プロパティ */
+    // 基本情報のプロパティ
+    public string Name => name;
+    public int Age => age;
+    public Gender Gender => gender;
+    public Species Species => species;
+    public bool HaveSpouse => haveSpouse;
+    public int Followers => followers;
+    public float FuelEfficiency => fuelEfficiency;
+    public float BasicSalary => basicSalary;
+
+    // 申告情報のプロパティ
+    public float WorkingHours => workingHours;
+    public float SleepingHours => sleepingHours;
+    public MagicType GoodMagicType => goodMagicType;
+    public List<MagicCount> MagicCounts => magicCounts;
+    public int Posts => posts;
+    public List<PartyMember> PartyMembers => partyMembers;
+    public JobType Job => job;
+    public float EarnMoney => earnMoney;
+    public List<string> Outlays => outlays;
+
+    /* 要素数の制御 */
+    public void ValidateListCounts()
     {
-        /* 基本情報 */
-        Name = name;
-        Age = age;
-        Gender = gender;
-        Species = species;
-        HaveSpouse = haveSpouse;
-        Followers = followers;
-        FuelEfficiency = fuelEfficiency;
-        BasicSalary = basicSalary;
+        if (magicCounts.Count > MaxMagicCounts)
+        {
+            magicCounts.RemoveRange(MaxMagicCounts, magicCounts.Count - MaxMagicCounts);
+            Debug.LogWarning("MagicCountsの要素は3つまでです。超過分を削除しました。");
+        }
 
-        /* 申告情報 */
-        WorkingHours = workingHours;
-        SleepingHours = sleepingHours;
-        GoodMagicType = goodMagicType;
-        MagicCounts = magicCounts;
-        Posts = posts;
-        PartyMembers = partyMembers;
-        Job = job;
-        EarnMoney = earnMoney;
-        Outlays = outlays;
+        if (partyMembers.Count > MaxPartyMembers)
+        {
+            partyMembers.RemoveRange(MaxPartyMembers, partyMembers.Count - MaxPartyMembers);
+            Debug.LogWarning("PartyMembersの要素は3つまでです。超過分を削除しました。");
+        }
+
+        if (outlays.Count > MaxOutlays)
+        {
+            outlays.RemoveRange(MaxOutlays, outlays.Count - MaxOutlays);
+            Debug.LogWarning("Outlaysの要素は12個までです。超過分を削除しました。");
+        }
+    }
+
+    /* 内容のコピー */
+    public void CopyFrom(Profile source)
+    {
+        if (source == null) return;
+
+        name = source.name;
+        age = source.age;
+        gender = source.gender;
+        species = source.species;
+        haveSpouse = source.haveSpouse;
+        followers = source.followers;
+        fuelEfficiency = source.fuelEfficiency;
+        basicSalary = source.basicSalary;
+
+        workingHours = source.workingHours;
+        sleepingHours = source.sleepingHours;
+        goodMagicType = source.goodMagicType;
+        magicCounts = new List<MagicCount>(source.magicCounts);
+        posts = source.posts;
+        partyMembers = new List<PartyMember>(source.partyMembers);
+        job = source.job;
+        earnMoney = source.earnMoney;
+        outlays = new List<string>(source.outlays);
     }
 }
 
@@ -101,25 +148,13 @@ public enum JobType
 [System.Serializable]
 public struct MagicCount
 {
-    public MagicType Type { get; }
-    public int Count { get; }
-
-    public MagicCount(MagicType type, int count)
-    {
-        Type = type;
-        Count = count;
-    }
+    [SerializeField] private MagicType type;
+    [SerializeField] private int count;
 }
 
 [System.Serializable]
 public struct PartyMember
 {
-    public JobType Job { get; }
-    public Gender Gender { get; }
-
-    public PartyMember(JobType job, Gender gender)
-    {
-        Job = job;
-        Gender = gender;
-    }
+    [SerializeField] private JobType job;
+    [SerializeField] private Gender gender;
 }

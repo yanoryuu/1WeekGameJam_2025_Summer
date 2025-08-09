@@ -25,6 +25,7 @@ public class Profile
     [SerializeField] private MagicType goodMagicType;
     [SerializeField] private List<MagicCount> magicCounts; // 最大で3つまで
     [SerializeField] private int posts;
+    [SerializeField] private float mileage;
     [SerializeField] private List<PartyMember> partyMembers; // 最大で3人まで
     [SerializeField] private JobType job;
     [SerializeField] private float earnMoney;
@@ -45,12 +46,13 @@ public class Profile
     public float WorkingHours => workingHours;
     public float SleepingHours => sleepingHours;
     public MagicType GoodMagicType => goodMagicType;
-    public List<MagicCount> MagicCounts => magicCounts;
+    public IReadOnlyList<MagicCount> MagicCounts => magicCounts;
     public int Posts => posts;
-    public List<PartyMember> PartyMembers => partyMembers;
+    public float Mileage => mileage;
+    public IReadOnlyList<PartyMember> PartyMembers => partyMembers;
     public JobType Job => job;
     public float EarnMoney => earnMoney;
-    public List<string> Outlays => outlays;
+    public IReadOnlyList<string> Outlays => outlays;
 
     /* 要素数の制御 */
     public void ValidateListCounts()
@@ -93,6 +95,7 @@ public class Profile
         goodMagicType = source.goodMagicType;
         magicCounts = new List<MagicCount>(source.magicCounts);
         posts = source.posts;
+        mileage = source.mileage;
         partyMembers = new List<PartyMember>(source.partyMembers);
         job = source.job;
         earnMoney = source.earnMoney;
@@ -150,6 +153,9 @@ public struct MagicCount
 {
     [SerializeField] private MagicType type;
     [SerializeField] private int count;
+
+    public MagicType Type => type;
+    public int Count => count;
 }
 
 [System.Serializable]
@@ -157,4 +163,7 @@ public struct PartyMember
 {
     [SerializeField] private JobType job;
     [SerializeField] private Gender gender;
+
+    public JobType Job => job;
+    public Gender Gender => gender;
 }

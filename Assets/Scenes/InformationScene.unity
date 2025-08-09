@@ -1150,7 +1150,7 @@ GameObject:
   m_Component:
   - component: {fileID: 209295671}
   m_Layer: 5
-  m_Name: Role
+  m_Name: Job
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1212,8 +1212,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 100, y: 0}
-  m_SizeDelta: {x: 200, y: 50}
+  m_AnchoredPosition: {x: 150, y: 0}
+  m_SizeDelta: {x: 300, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &211693833
 MonoBehaviour:
@@ -2058,7 +2058,7 @@ GameObject:
   - component: {fileID: 396007668}
   - component: {fileID: 396007667}
   m_Layer: 5
-  m_Name: RoleBase
+  m_Name: JobBase
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3647,7 +3647,7 @@ GameObject:
   - component: {fileID: 686827411}
   - component: {fileID: 686827410}
   m_Layer: 5
-  m_Name: GenderValue
+  m_Name: SpeciesValue
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4588,7 +4588,7 @@ GameObject:
   - component: {fileID: 904785179}
   - component: {fileID: 904785178}
   m_Layer: 5
-  m_Name: RoleValue
+  m_Name: JobValue
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6465,7 +6465,7 @@ GameObject:
   - component: {fileID: 1268099367}
   - component: {fileID: 1268099366}
   m_Layer: 5
-  m_Name: GenderBase
+  m_Name: SpeciesBase
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8226,6 +8226,69 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_IsOn: 0
+--- !u!1 &1558974033
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1558974035}
+  - component: {fileID: 1558974034}
+  m_Layer: 0
+  m_Name: TestTargetDataPrint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1558974034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1558974033}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d77f993ab0e03da4da0e898862e5dae2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  targetDataManager: {fileID: 1968476346}
+  nameText: {fileID: 303039793}
+  ageText: {fileID: 1739962808}
+  genderText: {fileID: 1753327861}
+  speciesText: {fileID: 686827410}
+  haveSpouseText: {fileID: 996387898}
+  followersText: {fileID: 23521604}
+  fuelEfficiencyText: {fileID: 34129356}
+  basicSalaryText: {fileID: 1892621193}
+  workingHoursText: {fileID: 669534262}
+  sleepingHoursText: {fileID: 1125836572}
+  goodMagicTypeText: {fileID: 1061363943}
+  magicCountsText: {fileID: 1632252038}
+  postsText: {fileID: 1536362974}
+  mileageText: {fileID: 293352435}
+  partyMembersText: {fileID: 1594429722}
+  jobText: {fileID: 904785178}
+  earnMoneyText: {fileID: 211693833}
+  outlaysText: {fileID: 937624959}
+--- !u!4 &1558974035
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1558974033}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1197.0114, y: 1752.4121, z: -2.3312297}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1568024741
 GameObject:
   m_ObjectHideFlags: 0
@@ -10757,3 +10820,4 @@ SceneRoots:
   - {fileID: 1968476345}
   - {fileID: 1344934629}
   - {fileID: 233554950}
+  - {fileID: 1558974035}

@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<< HEAD
+guid: 2adef27d0067b4fc1a3f656bcfb1f9f1
+=======
 guid: 63fa9678488c97e4a8966c3e818b323d
+>>>>>>> e4246f90c1aefc4b5b10846e5ae55c6e03b5de5b
 labels:
 - NuGetForUnity
 PluginImporter:

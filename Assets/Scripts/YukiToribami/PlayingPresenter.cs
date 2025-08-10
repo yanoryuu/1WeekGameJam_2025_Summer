@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using UnityEngine;
 using R3;
+using System.Collections.Generic;
 
 public class PlayingPresenter : MonoBehaviour
 {
@@ -99,8 +100,9 @@ public class PlayingPresenter : MonoBehaviour
     }
     */
 
-    public void Investigate(int[] investigateIds)
+    public void Investigate(List<int> investigateIds)
     {
         // investigateIdsに基づいて調査を行う
+
     }
 }

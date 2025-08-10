@@ -32,7 +32,7 @@ public class PlayingView : MonoBehaviour
         }
     }
 
-    public void SetTrueProfile(int[] changeIds, Profile actualProfile)
+    public void SetTrueProfile(List<int> changeIds, Profile actualProfile)
     {
         /* actualProfileの情報をstring型に全部変換して持つ */
         string[] infoArray = ConvertProfileToStringArray(actualProfile);

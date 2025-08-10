@@ -28,6 +28,8 @@ public class ManualController : MonoBehaviour
         rightPageNumberText.text = rightCurrentPage + "/" + maxPage;
     }
 
+
+
     //次へボタンのページの遷移処理
     public void NextSpread()
     {
@@ -60,6 +62,12 @@ public class ManualController : MonoBehaviour
             spreads[i].SetActive(i == index);
         }
         UpdatePageNumber();
+    }
+
+    //マニュアル表示処理
+    public void OpenManual()
+    {
+        manual.SetActive(true);
     }
 
     //マニュアル非表示処理

@@ -30,7 +30,7 @@ public class Profile
     [SerializeField] private List<PartyMember> partyMembers; // 最大で3人まで
     [SerializeField] private JobType job;
     [SerializeField] private float earnMoney;
-    [SerializeField] private List<string> outlays; // 経費購入のリスト
+    [SerializeField] private List<OutLay> outlays; // 経費購入のリスト
 
     /* プロパティ */
     // 基本情報のプロパティ
@@ -53,7 +53,7 @@ public class Profile
     public IReadOnlyList<PartyMember> PartyMembers => partyMembers;
     public JobType Job => job;
     public float EarnMoney => earnMoney;
-    public IReadOnlyList<string> Outlays => outlays;
+    public IReadOnlyList<OutLay> Outlays => outlays;
 
     /* 要素数の制御 */
     public void ValidateListCounts()
@@ -100,7 +100,7 @@ public class Profile
         partyMembers = new List<PartyMember>(source.partyMembers);
         job = source.job;
         earnMoney = source.earnMoney;
-        outlays = new List<string>(source.outlays);
+        outlays = new List<OutLay>(source.outlays);
     }
 
     /* 内容が同じかどうか比較 */
@@ -194,4 +194,14 @@ public struct PartyMember
 
     public JobType Job => job;
     public Gender Gender => gender;
+}
+
+[System.Serializable]
+public struct OutLay
+{
+    [SerializeField] private string name;
+    [SerializeField] private int cost;
+
+    public string Name => name;
+    public int Cost => cost;
 }

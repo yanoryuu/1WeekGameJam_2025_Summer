@@ -121,7 +121,7 @@ public class PlayingView : MonoBehaviour
         return partyMembersText;
     }
 
-    private string GetOutlaysStr(IReadOnlyList<string> outlays)
+    private string GetOutlaysStr(IReadOnlyList<OutLay> outlays)
     {
         string outlaysText = "";
         if (outlays == null || outlays.Count == 0)
@@ -132,7 +132,7 @@ public class PlayingView : MonoBehaviour
         {
             for (int i = 0; i < outlays.Count; i++)
             {
-                outlaysText += outlays[i] + "\n";
+                outlaysText += outlays[i].Name + "\n";
             }
             outlaysText = outlaysText.TrimEnd('\n'); // 最後の改行を削除
         }

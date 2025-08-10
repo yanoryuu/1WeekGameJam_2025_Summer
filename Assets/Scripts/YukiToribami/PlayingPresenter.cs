@@ -5,6 +5,7 @@ using System.Collections.Generic;
 
 public class PlayingPresenter : MonoBehaviour
 {
+    const long InvestigateCost = 10;
     private PlayingModel model;
     [SerializeField] private PlayingView view;
 
@@ -40,6 +41,7 @@ public class PlayingPresenter : MonoBehaviour
         if (isLying)
         {
             Debug.Log("Target is lying. You get money!");
+            // お金を得る処理
         }
         // not的中 life減る
         else
@@ -102,7 +104,10 @@ public class PlayingPresenter : MonoBehaviour
 
     public void Investigate(List<int> investigateIds)
     {
-        // investigateIdsに基づいて調査を行う
+        // investigateIdsに基づいて本当の情報を表示する
+        view.SetTrueProfile(investigateIds, model.CurrentTarget.ActualProfile);
 
+        // 調査した分だけお金を失う
+        model.ChangeMoney(-InvestigateCost);
     }
 }

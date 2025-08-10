@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 [System.Serializable]
@@ -100,6 +101,33 @@ public class Profile
         job = source.job;
         earnMoney = source.earnMoney;
         outlays = new List<string>(source.outlays);
+    }
+
+    /* 内容が同じかどうか比較 */
+    public bool IsSame(Profile other)
+    {
+        // nullならfalse
+        if (other == null) return false;
+
+        // すべて同じときだけtrueを返す
+        return name == other.name &&
+                age == other.age &&
+                gender == other.gender &&
+                species == other.species &&
+                haveSpouse == other.haveSpouse &&
+                followers == other.followers &&
+                fuelEfficiency == other.fuelEfficiency &&
+                basicSalary == other.basicSalary &&
+                workingHours == other.workingHours &&
+                sleepingHours == other.sleepingHours &&
+                goodMagicType == other.goodMagicType &&
+                magicCounts.SequenceEqual(other.magicCounts) &&
+                posts == other.posts &&
+                mileage == other.mileage &&
+                partyMembers.SequenceEqual(other.partyMembers) &&
+                job == other.job &&
+                earnMoney == other.earnMoney &&
+                outlays.SequenceEqual(other.outlays);
     }
 }
 

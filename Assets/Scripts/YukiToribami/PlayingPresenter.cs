@@ -98,4 +98,9 @@ public class PlayingPresenter : MonoBehaviour
         Debug.Log(model.IsTargetLying());
     }
     */
+
+    public void Investigate(int[] investigateIds)
+    {
+        // investigateIdsに基づいて調査を行う
+    }
 }

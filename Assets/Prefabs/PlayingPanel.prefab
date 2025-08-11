@@ -2290,7 +2290,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &5463966087083348495
 RectTransform:
   m_ObjectHideFlags: 0
@@ -10082,7 +10082,6 @@ MonoBehaviour:
   - {fileID: 5051826351934298361}
   - {fileID: 5902489081973734413}
   - {fileID: 1413807138961592643}
-  - {fileID: 8755384762427798693}
   - {fileID: 3664922090049475817}
 --- !u!1 &7816334431273260382
 GameObject:

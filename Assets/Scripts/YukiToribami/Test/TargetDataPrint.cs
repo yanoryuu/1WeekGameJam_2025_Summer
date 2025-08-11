@@ -85,7 +85,7 @@ public class TargetDataPrint : MonoBehaviour
                 }
 
                 jobText.text = declaredProfile.Job.ToString();
-                earnMoneyText.text = declaredProfile.EarnMoney.ToString("F2") + "万円";
+                //earnMoneyText.text = declaredProfile.EarnMoney.ToString("F2") + "万円";
                 
                 if (declaredProfile.Outlays == null || declaredProfile.Outlays.Count == 0)
                 {

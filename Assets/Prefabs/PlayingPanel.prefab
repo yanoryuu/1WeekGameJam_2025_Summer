@@ -8557,7 +8557,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u57FA\u672C\u7D66\u6599(\u6708):"
+  m_text: "\u57FA\u672C\u7D66\u6599(\u5E74):"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: e3dfcb3a4d08dc849ae386ee03d6c6c5, type: 2}
   m_sharedMaterial: {fileID: 6374080119914349427, guid: e3dfcb3a4d08dc849ae386ee03d6c6c5, type: 2}

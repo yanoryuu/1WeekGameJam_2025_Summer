@@ -54,4 +54,22 @@ public class PlayingModel
         // 同じなら嘘をついていない 異なるなら嘘をついている
         return !declaredProfile.IsSame(actualProfile);
     }
+
+    /* ターゲットが払った金額と実際に払うべき金額を計算する */
+    public double CalcDiffMoney()
+    {
+        // double paidAmount =
+        // double requiredAmount = currentTarget.GetRequiredMoney();
+
+        // return paidAmount - requiredAmount;
+        return 0;
+    }
+
+    private double calcNeedMoney(Profile profile)
+    {
+        // //double baseAmount = profile.GetBaseAmount();
+        // double bonusAmount = profile.GetBonusAmount();
+        // return baseAmount + bonusAmount;
+        return 0;
+    }
 }

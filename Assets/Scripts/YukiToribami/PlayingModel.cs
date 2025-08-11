@@ -57,13 +57,14 @@ public class PlayingModel
         return !declaredProfile.IsSame(actualProfile);
     }
 
-    /* ターゲットが払った金額と実際に払うべき金額を計算する */
-    public float CalcDiffMoney()
+    /* ターゲットが払った金額と実際に払うべき金額を計算して、さらに払うべき金額を計算する 単位は円 */
+    public long CalcAdditionalPay()
     {
-        float paidAmount = calcNeedMoney(currentTarget.DeclaredProfile);
-        float requiredAmount = calcNeedMoney(currentTarget.ActualProfile);
+        long paidAmount = calcNeedMoney(currentTarget.DeclaredProfile);
+        long requiredAmount = calcNeedMoney(currentTarget.ActualProfile);
 
-        return paidAmount - requiredAmount;
+        // 差額を計算
+        return (requiredAmount - paidAmount);
     }
 
     /* 払う必要のある金額を計算する */
@@ -90,10 +91,9 @@ public class PlayingModel
         // ガソリン税
         float gasolineTax = GetGasolineTax(profile.Mileage, profile.FuelEfficiency);
 
-        // とりあえず全部足して税額とする
+        // とりあえず全部足して税額とする(単位は円)
         float allTax = speciesTax + jobTax + incomeTax + magicTax + snsTax + partyTax + sleepTax + noSpouseTax + ageTax + gasolineTax;
-        long allTaxCorrection = Mathf.FloorToInt(allTax * 10000); // 円単位にするために10000倍する 小数点以下は切り捨てとする
-        return allTaxCorrection;
+        return (long)allTax * 10000;
     }
 
     /* 種族税 */

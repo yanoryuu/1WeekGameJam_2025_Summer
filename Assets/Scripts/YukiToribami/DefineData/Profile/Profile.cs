@@ -29,7 +29,6 @@ public class Profile
     [SerializeField] private float mileage;
     [SerializeField] private List<PartyMember> partyMembers; // 最大で3人まで
     [SerializeField] private JobType job;
-    [SerializeField] private float earnMoney;
     [SerializeField] private List<OutLay> outlays; // 経費購入のリスト
 
     /* プロパティ */
@@ -52,7 +51,6 @@ public class Profile
     public float Mileage => mileage;
     public IReadOnlyList<PartyMember> PartyMembers => partyMembers;
     public JobType Job => job;
-    public float EarnMoney => earnMoney;
     public IReadOnlyList<OutLay> Outlays => outlays;
 
     /* 要素数の制御 */
@@ -99,7 +97,6 @@ public class Profile
         mileage = source.mileage;
         partyMembers = new List<PartyMember>(source.partyMembers);
         job = source.job;
-        earnMoney = source.earnMoney;
         outlays = new List<OutLay>(source.outlays);
     }
 
@@ -126,7 +123,6 @@ public class Profile
                 mileage == other.mileage &&
                 partyMembers.SequenceEqual(other.partyMembers) &&
                 job == other.job &&
-                earnMoney == other.earnMoney &&
                 outlays.SequenceEqual(other.outlays);
     }
 }

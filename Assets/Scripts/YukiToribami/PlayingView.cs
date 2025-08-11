@@ -73,7 +73,6 @@ public class PlayingView : MonoBehaviour
             GetFloatStr(profile.Mileage),
             GetPartyMembersStr(profile.PartyMembers),
             profile.Job.ToString(),
-            GetFloatStr(profile.EarnMoney) + "万円",
             GetOutlaysStr(profile.Outlays)
         };
     }

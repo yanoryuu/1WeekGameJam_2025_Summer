@@ -97,7 +97,7 @@ public class PlayingPresenter : MonoBehaviour
         Initialize();
         ChooseTarget(2); // 例
         model.ChangeMoney(1000); // 例としてお金を1000増やす
-        view.SetTrueProfile(new int[] { 0, 1, 2 }, model.CurrentTarget.ActualProfile);
+        view.SetTrueProfile(new List<int> { 0, 1, 2 }, model.CurrentTarget.ActualProfile);
         Debug.Log(model.IsTargetLying());
     }
     */

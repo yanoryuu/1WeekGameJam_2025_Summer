@@ -28,7 +28,7 @@ public class Profile
     [SerializeField] private int posts;
     [SerializeField] private float mileage;
     [SerializeField] private List<PartyMember> partyMembers; // 最大で3人まで
-    [SerializeField] private JobType job;
+    [SerializeField] private Job job;
     [SerializeField] private List<OutLay> outlays; // 経費購入のリスト
 
     /* プロパティ */
@@ -50,7 +50,7 @@ public class Profile
     public int Posts => posts;
     public float Mileage => mileage;
     public IReadOnlyList<PartyMember> PartyMembers => partyMembers;
-    public JobType Job => job;
+    public Job Job => job;
     public IReadOnlyList<OutLay> Outlays => outlays;
 
     /* 要素数の制御 */
@@ -158,7 +158,7 @@ public enum MagicType
     即死 = 10
 }
 
-public enum JobType
+public enum Job
 {
     サラリーマン = 1,
     料理人 = 2,
@@ -185,10 +185,10 @@ public struct MagicCount
 [System.Serializable]
 public struct PartyMember
 {
-    [SerializeField] private JobType job;
+    [SerializeField] private Job job;
     [SerializeField] private Gender gender;
 
-    public JobType Job => job;
+    public Job Job => job;
     public Gender Gender => gender;
 }
 

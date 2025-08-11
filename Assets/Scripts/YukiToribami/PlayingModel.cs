@@ -67,7 +67,7 @@ public class PlayingModel
     }
 
     /* 払う必要のある金額を計算する */
-    private float calcNeedMoney(Profile profile)
+    private long calcNeedMoney(Profile profile)
     {
         // 種族税
         float speciesTax = GetSpeciesTax(profile.Species);
@@ -92,7 +92,8 @@ public class PlayingModel
 
         // とりあえず全部足して税額とする
         float allTax = speciesTax + jobTax + incomeTax + magicTax + snsTax + partyTax + sleepTax + noSpouseTax + ageTax + gasolineTax;
-        return allTax;
+        long allTaxCorrection = Mathf.FloorToInt(allTax * 10000); // 円単位にするために10000倍する 小数点以下は切り捨てとする
+        return allTaxCorrection;
     }
 
     /* 種族税 */

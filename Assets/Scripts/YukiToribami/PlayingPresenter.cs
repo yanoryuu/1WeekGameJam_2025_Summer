@@ -5,7 +5,8 @@ using System.Collections.Generic;
 
 public class PlayingPresenter : MonoBehaviour
 {
-    const long InvestigateCost = 10;
+    const long AvoidMissBonus = 1000000; // ミスを避けた場合のボーナス(不正していない人を調査しなかった場合)
+    const long InvestigateCost = 100000; // 1件あたりの調査コスト
     private PlayingModel model;
     [SerializeField] private PlayingView view;
 
@@ -41,7 +42,7 @@ public class PlayingPresenter : MonoBehaviour
         if (isLying)
         {
             Debug.Log("Target is lying. You get money!");
-            // お金を得る処理
+            model.ChangeMoney(model.CalcAdditionalPay());
         }
         // not的中 life減る
         else
@@ -64,6 +65,7 @@ public class PlayingPresenter : MonoBehaviour
         {
             // 的中の処理
             Debug.Log("Target is not lying. You get bonus!");
+            model.ChangeMoney(AvoidMissBonus);
         }
     }
 
@@ -96,18 +98,21 @@ public class PlayingPresenter : MonoBehaviour
     {
         Initialize();
         ChooseTarget(2); // 例
-        model.ChangeMoney(1000); // 例としてお金を1000増やす
-        view.SetTrueProfile(new List<int> { 0, 1, 2 }, model.CurrentTarget.ActualProfile);
+        model.ChangeMoney(1000000); // 例としてお金を1000000増やす
+        Investigate(new List<int> { 0, 1, 2, 5 }); // 例として0, 1, 2, 5番の情報を調査
         Debug.Log(model.IsTargetLying());
+        Debug.Log("追加で払うべきお金: " + model.CalcAdditionalPay());
     }
     */
 
     public void Investigate(List<int> investigateIds)
     {
+        
+
         // investigateIdsに基づいて本当の情報を表示する
         view.SetTrueProfile(investigateIds, model.CurrentTarget.ActualProfile);
 
         // 調査した分だけお金を失う
-        model.ChangeMoney(-InvestigateCost);
+        model.ChangeMoney(-InvestigateCost * investigateIds.Count);
     }
 }

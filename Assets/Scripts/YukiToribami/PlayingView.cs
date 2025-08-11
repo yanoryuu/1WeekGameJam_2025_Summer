@@ -29,6 +29,7 @@ public class PlayingView : MonoBehaviour
         for (int i = 0; i < infoTexts.Length; i++)
         {
             infoTexts[i].text = infoArray[i];
+            infoTexts[i].color = Color.black; // 初期状態は黒色
         }
     }
 
@@ -37,10 +38,14 @@ public class PlayingView : MonoBehaviour
         /* actualProfileの情報をstring型に全部変換して持つ */
         string[] infoArray = ConvertProfileToStringArray(actualProfile);
 
-        /* 変更された情報を反映 */
-        foreach (int i in changeIds)
+        /* 本当の情報を反映 */
+        foreach (int id in changeIds)
         {
-            infoTexts[i].text = infoArray[i];
+            if(infoTexts[id].text != infoArray[id]) // 申告情報と本当の情報が違う場合のみ更新
+            {
+                infoTexts[id].text = infoArray[id];
+                infoTexts[id].color = Color.red; // 変更された情報は赤色にする
+            }
         }
     }
 

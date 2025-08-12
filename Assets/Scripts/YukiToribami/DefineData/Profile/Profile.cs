@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 [System.Serializable]
@@ -27,9 +28,8 @@ public class Profile
     [SerializeField] private int posts;
     [SerializeField] private float mileage;
     [SerializeField] private List<PartyMember> partyMembers; // 最大で3人まで
-    [SerializeField] private JobType job;
-    [SerializeField] private float earnMoney;
-    [SerializeField] private List<string> outlays; // 経費購入のリスト
+    [SerializeField] private Job job;
+    [SerializeField] private List<OutLay> outlays; // 経費購入のリスト
 
     /* プロパティ */
     // 基本情報のプロパティ
@@ -50,9 +50,8 @@ public class Profile
     public int Posts => posts;
     public float Mileage => mileage;
     public IReadOnlyList<PartyMember> PartyMembers => partyMembers;
-    public JobType Job => job;
-    public float EarnMoney => earnMoney;
-    public IReadOnlyList<string> Outlays => outlays;
+    public Job Job => job;
+    public IReadOnlyList<OutLay> Outlays => outlays;
 
     /* 要素数の制御 */
     public void ValidateListCounts()
@@ -98,8 +97,33 @@ public class Profile
         mileage = source.mileage;
         partyMembers = new List<PartyMember>(source.partyMembers);
         job = source.job;
-        earnMoney = source.earnMoney;
-        outlays = new List<string>(source.outlays);
+        outlays = new List<OutLay>(source.outlays);
+    }
+
+    /* 内容が同じかどうか比較 */
+    public bool IsSame(Profile other)
+    {
+        // nullならfalse
+        if (other == null) return false;
+
+        // すべて同じときだけtrueを返す
+        return name == other.name &&
+                age == other.age &&
+                gender == other.gender &&
+                species == other.species &&
+                haveSpouse == other.haveSpouse &&
+                followers == other.followers &&
+                fuelEfficiency == other.fuelEfficiency &&
+                basicSalary == other.basicSalary &&
+                workingHours == other.workingHours &&
+                sleepingHours == other.sleepingHours &&
+                goodMagicType == other.goodMagicType &&
+                magicCounts.SequenceEqual(other.magicCounts) &&
+                posts == other.posts &&
+                mileage == other.mileage &&
+                partyMembers.SequenceEqual(other.partyMembers) &&
+                job == other.job &&
+                outlays.SequenceEqual(other.outlays);
     }
 }
 
@@ -134,7 +158,7 @@ public enum MagicType
     即死 = 10
 }
 
-public enum JobType
+public enum Job
 {
     サラリーマン = 1,
     料理人 = 2,
@@ -161,9 +185,19 @@ public struct MagicCount
 [System.Serializable]
 public struct PartyMember
 {
-    [SerializeField] private JobType job;
+    [SerializeField] private Job job;
     [SerializeField] private Gender gender;
 
-    public JobType Job => job;
+    public Job Job => job;
     public Gender Gender => gender;
+}
+
+[System.Serializable]
+public struct OutLay
+{
+    [SerializeField] private string name;
+    [SerializeField] private int cost;
+
+    public string Name => name;
+    public int Cost => cost;
 }

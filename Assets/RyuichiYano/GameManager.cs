@@ -9,23 +9,44 @@ public class GameManager : MonoBehaviour
     
     // Presenter
     private StartPresenter startPresenter;
+    private ResultPresenter resultPresenter;
+    private FinalResultPresenter finalResultPresenter;
+    private SelectDifficultyPresenter selectDifficultyPresenter;
     
     //Model
     private StartModel startModel;
+    private PlayerModel playerModel;
     
     //View
     [SerializeField] private StartView startView;
     [SerializeField] private GamePanelManager gamePanelManager;
+    [SerializeField] private ResultView resultView;
+    [SerializeField] private FinalResultView finalResultView;
+    [SerializeField] private SelectDifficultyView selectDifficultyView;
     public void Awake()
     {
         startModel = new StartModel();
 
+        playerModel = new PlayerModel();
+
         gamePhaseManager = new GamePhaseManager(GamePhaseType.Start, gamePanelManager);
+        
+        gamePhaseManager.Initialize();
         
         startPresenter = new StartPresenter(startModel,startView,gamePhaseManager);
         
         startPresenter.Initialize();
+
+        resultPresenter = new ResultPresenter(resultView, playerModel, gamePhaseManager);
         
-        gamePhaseManager.Initialize();
+        resultPresenter.Initialize();
+        
+        finalResultPresenter = new FinalResultPresenter(playerModel, finalResultView, gamePhaseManager);
+        
+        finalResultPresenter.Initialize();
+        
+        selectDifficultyPresenter = new SelectDifficultyPresenter(selectDifficultyView, playerModel);
+        
+        selectDifficultyPresenter.Initialize();
     }
 }

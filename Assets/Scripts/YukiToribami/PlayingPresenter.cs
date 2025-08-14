@@ -35,6 +35,7 @@ public class PlayingPresenter : MonoBehaviour
             .AddTo(this);
     }
 
+    /* 要編集 ResultPresenterに結果を送る */
     public void OnCheckButtonClicked()
     {
         bool isLying = IsTargetLying();
@@ -51,6 +52,7 @@ public class PlayingPresenter : MonoBehaviour
         }
     }
 
+    /* 要編集 ResultPresenterに結果を送る */
     public void OnNoCheckButtonClicked()
     {
         bool isLying = IsTargetLying();

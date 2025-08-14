@@ -79,7 +79,7 @@ public class PlayingPresenter : MonoBehaviour
 
         if (target != null)
         {
-            view.SetDeclaredProfile(target.DeclaredProfile);
+            view.UpdateProfile(target.DeclaredProfile, );
         }
     }
 
@@ -112,7 +112,7 @@ public class PlayingPresenter : MonoBehaviour
         
 
         // investigateIdsに基づいて本当の情報を表示する
-        view.SetTrueProfile(investigateIds, model.CurrentTarget.ActualProfile);
+        view.UpdateProfile(investigateIds, model.CurrentTarget.ActualProfile);
 
         // 調査した分だけお金を失う
         model.ChangeMoney(-InvestigateCost * investigateIds.Count);

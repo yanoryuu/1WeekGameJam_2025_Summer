@@ -3533,6 +3533,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   view: {fileID: 3387917115441935705}
   targetDataManager: {fileID: 2989814758321331671}
+  difficultySettings: {fileID: 11400000, guid: e919df9c8144e4c4596bce59d3fd5515, type: 2}
 --- !u!1 &2620653703855331955
 GameObject:
   m_ObjectHideFlags: 0
@@ -10275,7 +10276,24 @@ MonoBehaviour:
   moneyText: {fileID: 5015125101513607945}
   checkButton: {fileID: 1873352659860393971}
   noCheckButton: {fileID: 4395968700725769211}
-  allInfoDisplays: []
+  allInfoDisplays:
+  - {fileID: 6263639919593368925}
+  - {fileID: 5431366844397373562}
+  - {fileID: 8945289016631782763}
+  - {fileID: 2457661253098152386}
+  - {fileID: 3294339853871487308}
+  - {fileID: 8025619076803371032}
+  - {fileID: 5482888088517015325}
+  - {fileID: 5880807142662921915}
+  - {fileID: 5687960568579574495}
+  - {fileID: 8476085859285329447}
+  - {fileID: 8909565475458270337}
+  - {fileID: 3369640008936644253}
+  - {fileID: 8935010632432630118}
+  - {fileID: 3343563356459102799}
+  - {fileID: 7385744557200366891}
+  - {fileID: 470494549986918745}
+  - {fileID: 8440986994334349816}
 --- !u!1 &7816334431273260382
 GameObject:
   m_ObjectHideFlags: 0
@@ -10341,7 +10359,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u7761\u7720\u6642\u9593(\u6708):"
+  m_text: "\u7761\u7720\u6642\u9593(\u65E5):"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: e3dfcb3a4d08dc849ae386ee03d6c6c5, type: 2}
   m_sharedMaterial: {fileID: 6374080119914349427, guid: e3dfcb3a4d08dc849ae386ee03d6c6c5, type: 2}

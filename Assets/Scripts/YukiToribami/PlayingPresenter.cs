@@ -2,6 +2,7 @@ using System.ComponentModel;
 using UnityEngine;
 using R3;
 using System.Collections.Generic;
+using System.Linq;
 
 public class PlayingPresenter : MonoBehaviour
 {
@@ -106,26 +107,31 @@ public class PlayingPresenter : MonoBehaviour
         Test();
     }
 
+    
     private void Test()
     {
-        Initialize();
-        ChooseTarget(2); // 例
+        Initialize(null, null); // test用にnullを渡す
+        ChooseDifficulty(Difficulty.Hard); // 難易度を選択
         model.ChangeMoney(1000000); // 例としてお金を1000000増やす
-        Investigate(new List<int> { 0, 1, 2, 5 }); // 例として0, 1, 2, 5番の情報を調査
+        // 例として名前、年齢、性別、フォロワー数を調査
+        Investigate(new List<ProfileFieldType> { ProfileFieldType.Name, ProfileFieldType.Age, ProfileFieldType.Gender, ProfileFieldType.Followers, ProfileFieldType.Posts });
         Debug.Log(model.IsTargetLying());
         Debug.Log("追加で払うべきお金: " + model.CalcAdditionalPay());
     }
     */
+    
 
     public void Investigate(List<ProfileFieldType> investigateInfos)
     {
         // investigateInfosに基づいて本当の情報を表示する
-        // 異なる情報の場合ハイライトする
+        // 異なる情報&調査した情報の場合ハイライトする
         var differentFields = model.CurrentTarget.DeclaredProfile.GetDifferentFields(model.CurrentTarget.ActualProfile);
+        var highlightedFields = investigateInfos.Where(info => differentFields.Contains(info)).ToList();
+
         var showFields = difficultySettings.GetMappingFor(model.CurrentDifficulty).containedFields;
 
         // 表示更新
-        view.UpdateProfile(model.CurrentTarget.ActualProfile, showFields, differentFields);
+        view.UpdateProfile(model.CurrentTarget.ActualProfile, showFields, highlightedFields);
 
         // 調査した分だけお金を失う
         model.ChangeMoney(-InvestigateCost * investigateInfos.Count);

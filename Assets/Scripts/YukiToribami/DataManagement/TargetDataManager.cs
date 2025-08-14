@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class TargetDataManager : MonoBehaviour
@@ -14,5 +15,10 @@ public class TargetDataManager : MonoBehaviour
             }
         }
         return null; // IDが見つからない場合はnullを返す
+    }
+
+    public IReadOnlyList<TargetData> GetAllTarget()
+    {
+        return targetDatabase.AllTargetData;
     }
 }

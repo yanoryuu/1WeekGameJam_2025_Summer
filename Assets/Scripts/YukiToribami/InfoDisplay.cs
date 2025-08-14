@@ -1,12 +1,15 @@
 using UnityEngine;
 using TMPro;
+using UnityEngine.UI;
 
 public class InfoDisplay : MonoBehaviour
 {
     [SerializeField] private ProfileFieldType fieldType; // 自分がどの情報を担当しているか
     [SerializeField] private TMP_Text valueText; // 値を表示するText
+    [SerializeField] private Toggle checkBox; // チェックボックス（調査依頼用）
 
     public ProfileFieldType FieldType => fieldType;
+    public Toggle CheckBox => checkBox;
 
     public void SetText(string text)
     {

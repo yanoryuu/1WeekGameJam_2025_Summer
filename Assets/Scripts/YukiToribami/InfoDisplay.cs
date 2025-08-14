@@ -3,9 +3,7 @@ using TMPro;
 
 public class InfoDisplay : MonoBehaviour
 {
-    // 自分がどの情報を担当しているか
-    [SerializeField] private ProfileFieldType fieldType;
-    [SerializeField] private TMP_Text baseText; // ラベルを表示するText
+    [SerializeField] private ProfileFieldType fieldType; // 自分がどの情報を担当しているか
     [SerializeField] private TMP_Text valueText; // 値を表示するText
 
     public ProfileFieldType FieldType => fieldType;

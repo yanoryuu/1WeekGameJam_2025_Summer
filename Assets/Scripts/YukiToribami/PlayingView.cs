@@ -52,7 +52,7 @@ public class PlayingView : MonoBehaviour
 
     public void UpdateMoneyDisplay(long money)
     {
-        moneyText.text = money.ToString() + "円";
+        moneyText.text = money.ToString("N0") + "万円"; // カンマをつけるために、N0を指定
     }
 
     private string GetTextForField(Profile profile, ProfileFieldType fieldType)

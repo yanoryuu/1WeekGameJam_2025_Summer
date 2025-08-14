@@ -107,7 +107,6 @@ public class PlayingPresenter : MonoBehaviour
         Test();
     }
 
-    
     private void Test()
     {
         Initialize(null, null); // test用にnullを渡す
@@ -119,7 +118,6 @@ public class PlayingPresenter : MonoBehaviour
         Debug.Log("追加で払うべきお金: " + model.CalcAdditionalPay());
     }
     */
-    
 
     public void Investigate(List<ProfileFieldType> investigateInfos)
     {

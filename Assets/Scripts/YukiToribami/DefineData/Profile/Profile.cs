@@ -101,7 +101,44 @@ public class Profile
     }
 
     /* 内容が同じかどうか比較 */
-    public bool IsSame(Profile other)
+    public bool IsSame(Profile other, List<ProfileFieldType> fieldsToCompare = null)
+    {
+        // 比較するフィールドが指定されていない場合はすべて比較
+        if (fieldsToCompare == null || fieldsToCompare.Count == 0)
+        {
+            return IsSame(other);
+        }
+
+        // 指定されたフィールドのみ比較
+        foreach (var field in fieldsToCompare)
+        {
+            switch (field)
+            {
+                case ProfileFieldType.Name: if (name != other.name) return false; break;
+                case ProfileFieldType.Age: if (age != other.age) return false; break;
+                case ProfileFieldType.Gender: if (gender != other.gender) return false; break;
+                case ProfileFieldType.Species: if (species != other.species) return false; break;
+                case ProfileFieldType.HaveSpouse: if (haveSpouse != other.haveSpouse) return false; break;
+                case ProfileFieldType.Followers: if (followers != other.followers) return false; break;
+                case ProfileFieldType.FuelEfficiency: if (fuelEfficiency != other.fuelEfficiency) return false; break;
+                case ProfileFieldType.BasicSalary: if (basicSalary != other.basicSalary) return false; break;
+                case ProfileFieldType.WorkingHours: if (workingHours != other.workingHours) return false; break;
+                case ProfileFieldType.SleepingHours: if (sleepingHours != other.sleepingHours) return false; break;
+                case ProfileFieldType.GoodMagicType: if (goodMagicType != other.goodMagicType) return false; break;
+                case ProfileFieldType.MagicCounts: if (!magicCounts.SequenceEqual(other.magicCounts)) return false; break;
+                case ProfileFieldType.Posts: if (posts != other.posts) return false; break;
+                case ProfileFieldType.Mileage: if (mileage != other.mileage) return false; break;
+                case ProfileFieldType.PartyMembers: if (!partyMembers.SequenceEqual(other.partyMembers)) return false; break;
+                case ProfileFieldType.Job: if (job != other.job) return false; break;
+                case ProfileFieldType.Outlays: if (!outlays.SequenceEqual(other.outlays)) return false; break;
+            }
+        }
+
+        return true; // すべての指定されたフィールドが同じ場合はtrueを返す
+    }
+
+    /* すべてのフィールドが同じかどうか比較 */
+    private bool IsSame(Profile other)
     {
         // nullならfalse
         if (other == null) return false;
@@ -124,6 +161,32 @@ public class Profile
                 partyMembers.SequenceEqual(other.partyMembers) &&
                 job == other.job &&
                 outlays.SequenceEqual(other.outlays);
+    }
+
+    /* どのフィールドが異なるかを取得 */
+    public List<ProfileFieldType> GetDifferentFields(Profile other)
+    {
+        var differentFields = new List<ProfileFieldType>();
+
+        if (name != other.name) differentFields.Add(ProfileFieldType.Name);
+        if (age != other.age) differentFields.Add(ProfileFieldType.Age);
+        if (gender != other.gender) differentFields.Add(ProfileFieldType.Gender);
+        if (species != other.species) differentFields.Add(ProfileFieldType.Species);
+        if (haveSpouse != other.haveSpouse) differentFields.Add(ProfileFieldType.HaveSpouse);
+        if (followers != other.followers) differentFields.Add(ProfileFieldType.Followers);
+        if (fuelEfficiency != other.fuelEfficiency) differentFields.Add(ProfileFieldType.FuelEfficiency);
+        if (basicSalary != other.basicSalary) differentFields.Add(ProfileFieldType.BasicSalary);
+        if (workingHours != other.workingHours) differentFields.Add(ProfileFieldType.WorkingHours);
+        if (sleepingHours != other.sleepingHours) differentFields.Add(ProfileFieldType.SleepingHours);
+        if (goodMagicType != other.goodMagicType) differentFields.Add(ProfileFieldType.GoodMagicType);
+        if (!magicCounts.SequenceEqual(other.magicCounts)) differentFields.Add(ProfileFieldType.MagicCounts);
+        if (posts != other.posts) differentFields.Add(ProfileFieldType.Posts);
+        if (mileage != other.mileage) differentFields.Add(ProfileFieldType.Mileage);
+        if (!partyMembers.SequenceEqual(other.partyMembers)) differentFields.Add(ProfileFieldType.PartyMembers);
+        if (job != other.job) differentFields.Add(ProfileFieldType.Job);
+        if (!outlays.SequenceEqual(other.outlays)) differentFields.Add(ProfileFieldType.Outlays);
+
+        return differentFields;
     }
 }
 

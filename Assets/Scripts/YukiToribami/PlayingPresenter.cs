@@ -5,17 +5,23 @@ using System.Collections.Generic;
 
 public class PlayingPresenter : MonoBehaviour
 {
-    const long AvoidMissBonus = 1000000; // ミスを避けた場合のボーナス(不正していない人を調査しなかった場合)
-    const long InvestigateCost = 100000; // 1件あたりの調査コスト
+    const long AvoidMissBonus = 100; // ミスを避けた場合のボーナス(不正していない人を調査しなかった場合)
+    const long InvestigateCost = 10; // 1件あたりの調査コスト
     private PlayingModel model;
+    private PlayerModel playerModel; // お金などを管理してるモデル
+    private ResultPresenter resultPresenter; // 結果を表示するPresenter
     [SerializeField] private PlayingView view;
 
     [SerializeField] private TargetDataManager targetDataManager;
+    [SerializeField] private DifficultySettings difficultySettings;
 
-    public void Initialize()
+    public void Initialize(PlayerModel playerModel, ResultPresenter resultPresenter)
     {
-        model = new PlayingModel();
+        model = new PlayingModel(targetDataManager, difficultySettings);
         view.Initialize();
+
+        this.playerModel = playerModel;
+        this.resultPresenter = resultPresenter;
 
         Bind();
     }
@@ -44,11 +50,13 @@ public class PlayingPresenter : MonoBehaviour
         {
             Debug.Log("Target is lying. You get money!");
             model.ChangeMoney(model.CalcAdditionalPay());
+            // resultPresenter.FinishResearch((int)model.CalcAdditionalPay(), true);
         }
         // not的中 life減る
         else
         {
             Debug.Log("Target is not lying. You lose life!");
+            // resultPresenter.FinishResearch(0, false);
         }
     }
 
@@ -61,6 +69,7 @@ public class PlayingPresenter : MonoBehaviour
         {
             // not的中の処理
             Debug.Log("Target is lying. You lose life!");
+            // resultPresenter.FinishResearch(0, false);
         }
         // 的中 ボーナスget?
         else
@@ -68,19 +77,20 @@ public class PlayingPresenter : MonoBehaviour
             // 的中の処理
             Debug.Log("Target is not lying. You get bonus!");
             model.ChangeMoney(AvoidMissBonus);
+            // resultPresenter.FinishResearch((int)AvoidMissBonus, true);
         }
     }
 
-    /* ターゲットを選択したときの処理 */
-    public void ChooseTarget(int targetId)
+    /* 難易度を選択したときの処理 */
+    public void ChooseDifficulty(Difficulty difficulty)
     {
-        TargetData target = targetDataManager.GetTargetById(targetId);
-        model.SetCurrentTarget(target);
+        // 難易度を指定してラウンドをスタート
+        model.StartRound(difficulty);
 
-        if (target != null)
-        {
-            //view.UpdateProfile(target.DeclaredProfile);
-        }
+        // 情報を更新
+        view.UpdateProfile(model.CurrentTarget.DeclaredProfile, 
+            difficultySettings.GetMappingFor(difficulty).containedFields,
+            new List<ProfileFieldType>()); // 初期はハイライトなし
     }
 
     /* 調査対象が嘘をついているかどうかを判断する */
@@ -107,14 +117,23 @@ public class PlayingPresenter : MonoBehaviour
     }
     */
 
-    public void Investigate(List<int> investigateIds)
+    public void Investigate(List<ProfileFieldType> investigateInfos)
     {
-        
+        // investigateInfosに基づいて本当の情報を表示する
+        // 異なる情報の場合ハイライトする
+        var differentFields = model.CurrentTarget.DeclaredProfile.GetDifferentFields(model.CurrentTarget.ActualProfile);
+        var showFields = difficultySettings.GetMappingFor(model.CurrentDifficulty).containedFields;
 
-        // investigateIdsに基づいて本当の情報を表示する
-        //view.UpdateProfile(investigateIds, model.CurrentTarget.ActualProfile);
+        // 表示更新
+        view.UpdateProfile(model.CurrentTarget.ActualProfile, showFields, differentFields);
 
         // 調査した分だけお金を失う
-        model.ChangeMoney(-InvestigateCost * investigateIds.Count);
+        model.ChangeMoney(-InvestigateCost * investigateInfos.Count);
+    }
+    
+    /* コンパイルエラーを防ぐためのダミー */
+    public void Investigate(List<int> selectID)
+    {
+
     }
 }

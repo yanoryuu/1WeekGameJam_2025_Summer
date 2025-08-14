@@ -11,7 +11,7 @@ public class DifficultySettings : ScriptableObject
     // 指定された難易度の設定情報を返す
     public DifficultyInfoMapping GetMappingFor(Difficulty difficulty)
     {
-        return mappings.FirstOrDefault(m => m.DifficultyLevel == difficulty);
+        return mappings.FirstOrDefault(m => m.difficulty == difficulty);
     }
 }
 
@@ -19,8 +19,11 @@ public class DifficultySettings : ScriptableObject
 [System.Serializable]
 public struct DifficultyInfoMapping
 {
-    public Difficulty DifficultyLevel;
-    
-    // この難易度で表示する情報のリスト
-    public List<ProfileFieldType> VisibleFields;
+    public Difficulty difficulty;
+
+    // この難易度が含む情報のリスト
+    public List<ProfileFieldType> containedFields;
+
+    // この難易度が計算すべき税金
+    public List<TaxType> applicatableTaxes;
 }

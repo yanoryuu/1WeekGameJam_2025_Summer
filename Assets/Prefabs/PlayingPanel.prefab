@@ -1288,7 +1288,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03af24f4f81724a65b533727c1611d1b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  checkBoxes: []
+  checkBoxes:
+  - {fileID: 8724542528648934595}
+  - {fileID: 7712194272252070525}
+  - {fileID: 5073944068136408388}
+  - {fileID: 5218696950368447479}
+  - {fileID: 6305958083128933339}
+  - {fileID: 143585833115333484}
+  - {fileID: 7999374533433180153}
+  - {fileID: 2671516045518038435}
+  - {fileID: 5557599436856534418}
+  - {fileID: 3720180242288177193}
+  - {fileID: 486050609273567971}
+  - {fileID: 3338230115313295516}
+  - {fileID: 4367313683432149349}
+  - {fileID: 6272876810880934306}
+  - {fileID: 3932109705110882322}
+  - {fileID: 9158288877145632290}
+  - {fileID: 2734268291468815681}
   checkButton: {fileID: 2985740283380651287}
   presenter: {fileID: 5888103125191678928}
 --- !u!1 &675297351056813232
@@ -4861,7 +4878,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 4301948873595179985}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 6068091216772093609}
+        m_TargetAssemblyTypeName: OpenTrueInformation, Assembly-CSharp
+        m_MethodName: OnCheckButton
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &3552063235988251189
 GameObject:
   m_ObjectHideFlags: 0

@@ -44,7 +44,7 @@ public class ManualController : MonoBehaviour
 
         //今表示しているページを閉じるアニメーション
         spreads[currentIndex].transform
-        .DOScaleX(0, turnDuration) //X方向を縮めて「閉じる」ように見せる
+        .DORotate(new Vector3(0,90,0),turnDuration)
         .SetEase(Ease.InCubic) //ゆっくり→最後早く
         .OnComplete(() =>
         {
@@ -58,11 +58,11 @@ public class ManualController : MonoBehaviour
             currentIndex++;
 
             ShowSpreadImmediate(currentIndex);
-            spreads[currentIndex].transform.localScale = new Vector3(0, 1, 1);
+            spreads[currentIndex].transform.localRotation = Quaternion.Euler(0, -90, 0);
 
             //次のページを「開く」アニメーション
             spreads[currentIndex].transform
-            .DOScaleX(1, turnDuration) //横に広げて開く
+            .DORotate(Vector3.zero, turnDuration)
             .SetEase(Ease.OutCubic)
             .OnComplete(() =>
             {
@@ -86,7 +86,7 @@ public class ManualController : MonoBehaviour
 
         //今のページを閉じる
         spreads[currentIndex].transform
-        .DOScaleX(0, turnDuration)
+        .DORotate(new Vector3(0,-90,0),turnDuration)
         .SetEase(Ease.InCubic)
         .OnComplete(() =>
         {
@@ -99,11 +99,11 @@ public class ManualController : MonoBehaviour
 
             //前のページ表示
             ShowSpreadImmediate(currentIndex);
-            spreads[currentIndex].transform.localScale = new Vector3(0, 1, 1);
+            spreads[currentIndex].transform.localRotation = Quaternion.Euler(0, 90, 0);
 
             //開くアニメーション
             spreads[currentIndex].transform
-            .DOScaleX(1, turnDuration)
+            .DORotate(Vector3.zero,turnDuration)
             .SetEase(Ease.OutCubic)
             .OnComplete(() =>
             {

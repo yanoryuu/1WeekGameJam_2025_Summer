@@ -5,7 +5,7 @@ using System.Collections.Generic;
 public class OpenTrueInformation : MonoBehaviour
 {
     public GameObject[] checkBoxes; //チェックボックスの配列
-    public Button checkButton; //調査依頼ボタン
+    public Button InvestigateButton; //調査依頼ボタン
 
 
 
@@ -34,6 +34,7 @@ public class OpenTrueInformation : MonoBehaviour
             if (toggle != null && toggle.isOn)
             {
                 fieldTypeList.Add(infoDisplay.FieldType); //選択されたFieldTypeを追加
+                infoDisplay.HideCheckBox();
             }
 
         }

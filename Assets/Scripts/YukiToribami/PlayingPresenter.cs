@@ -87,11 +87,16 @@ public class PlayingPresenter : MonoBehaviour
     {
         // 難易度を指定してラウンドをスタート
         model.StartRound(difficulty);
+        view.RoundInit(); // ラウンドごとの初期化
+
+        // 表示および更新するフィールドを取得
+        List<ProfileFieldType> updateAndShowFields = difficultySettings.GetMappingFor(difficulty).containedFields;
 
         // 情報を更新
         view.UpdateProfile(model.CurrentTarget.DeclaredProfile, 
-            difficultySettings.GetMappingFor(difficulty).containedFields,
-            new List<ProfileFieldType>()); // 初期はハイライトなし
+            updateAndShowFields,
+            new List<ProfileFieldType>(),
+            updateAndShowFields); // 初期はハイライトなし
     }
 
     /* 調査対象が嘘をついているかどうかを判断する */
@@ -113,7 +118,7 @@ public class PlayingPresenter : MonoBehaviour
         ChooseDifficulty(Difficulty.Hard); // 難易度を選択
         model.ChangeMoney(1000000); // 例としてお金を1000000増やす
         // 例として名前、年齢、性別、フォロワー数を調査
-        Investigate(new List<ProfileFieldType> { ProfileFieldType.Name, ProfileFieldType.Age, ProfileFieldType.Gender, ProfileFieldType.Followers, ProfileFieldType.Posts });
+        //Investigate(new List<ProfileFieldType> { ProfileFieldType.Name, ProfileFieldType.Age, ProfileFieldType.Gender, ProfileFieldType.Followers, ProfileFieldType.Posts });
         Debug.Log(model.IsTargetLying());
         Debug.Log("追加で払うべきお金: " + model.CalcAdditionalPay());
     }
@@ -129,7 +134,7 @@ public class PlayingPresenter : MonoBehaviour
         var showFields = difficultySettings.GetMappingFor(model.CurrentDifficulty).containedFields;
 
         // 表示更新
-        view.UpdateProfile(model.CurrentTarget.ActualProfile, showFields, highlightedFields);
+        view.UpdateProfile(model.CurrentTarget.ActualProfile, showFields, highlightedFields, investigateInfos);
 
         // 調査した分だけお金を失う
         model.ChangeMoney(-InvestigateCost * investigateInfos.Count);

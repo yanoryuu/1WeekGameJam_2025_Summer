@@ -25,4 +25,14 @@ public class InfoDisplay : MonoBehaviour
     {
         gameObject.SetActive(isActive);
     }
+
+    public void HideCheckBox()
+    {
+        checkBox.gameObject.SetActive(false);
+    }
+
+    public void ShowCheckBox()
+    {
+        checkBox.gameObject.SetActive(true);
+    }
 }

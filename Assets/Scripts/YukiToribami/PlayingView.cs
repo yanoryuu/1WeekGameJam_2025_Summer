@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 
 public class PlayingView : MonoBehaviour
 {
@@ -17,17 +18,22 @@ public class PlayingView : MonoBehaviour
     /* InfoDisplay内にどんな情報を扱ってるかタグ付けしてあるので、順番は関係なし */
     [SerializeField] private List<InfoDisplay> allInfoDisplays;
 
-    public void UpdateProfile(Profile profile, List<ProfileFieldType> visibleFields, List<ProfileFieldType> HighlightedFields)
+    public void UpdateProfile(Profile profile, List<ProfileFieldType> visibleFields, List<ProfileFieldType> highlightedFields, List<ProfileFieldType> updateFields)
     {
         foreach (var display in allInfoDisplays)
         {
             // もし、今回表示する情報のリストに自分が含まれていたら
+            // ハイライト、情報変更などを処理して表示
             if (visibleFields.Contains(display.FieldType))
             {
-                display.SetText(GetTextForField(profile, display.FieldType)); // 情報をセット
+                // 情報変更
+                if (updateFields.Contains(display.FieldType))
+                {
+                    display.SetText(GetTextForField(profile, display.FieldType)); // 情報をセット
+                }
 
-                // もし、今回ハイライトする情報のリストに自分が含まれていたら
-                if (HighlightedFields.Contains(display.FieldType))
+                // ハイライトするかどうか
+                if (highlightedFields.Contains(display.FieldType))
                 {
                     display.SetColor(Color.red);
                 }
@@ -45,9 +51,18 @@ public class PlayingView : MonoBehaviour
         }
     }
 
+    public void RoundInit()
+    {
+        foreach (var display in allInfoDisplays)
+        {
+            display.ShowCheckBox();
+        }
+    }
+
     public void Initialize()
     {
         moneyText.text = "0";
+        RoundInit();
     }
 
     public void UpdateMoneyDisplay(long money)

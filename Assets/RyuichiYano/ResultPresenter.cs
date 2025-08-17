@@ -26,7 +26,11 @@ public class ResultPresenter
     }
     public void Bind()
     {
-        resultView.nextButtonClicked.Subscribe(x => gamePhaseManager.ChangePhase(GamePhaseType.SelectDifficulty))
+        resultView.nextButtonClicked.Subscribe(x =>
+            {
+                gamePhaseManager.ChangePhase(GamePhaseType.SelectDifficulty);
+                SoundManager.Instance.PlaySE("PushButton");
+            })
             .AddTo(disposable);
     }
 }

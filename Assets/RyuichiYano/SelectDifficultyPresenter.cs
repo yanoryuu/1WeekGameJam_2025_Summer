@@ -27,17 +27,17 @@ public class SelectDifficultyPresenter
     {
         selectDifficultyView.easyButtonClicked.Subscribe(_ =>
         {
-            
+            SoundManager.Instance.PlaySE("PushButton");
         }).AddTo(disposable);
 
         selectDifficultyView.normalButtonClicked.Subscribe(_ =>
         {
-
+            SoundManager.Instance.PlaySE("PushButton");
         }).AddTo(disposable);
 
         selectDifficultyView.hardButtonClicked.Subscribe(_ =>
         {
-
+            SoundManager.Instance.PlaySE("PushButton");
         }).AddTo(disposable);
 
     }

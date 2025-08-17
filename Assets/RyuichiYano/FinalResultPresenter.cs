@@ -30,6 +30,8 @@ public class FinalResultPresenter
             {
                 gamePhaseManager.ChangePhase(GamePhaseType.Start);
                 
+                SoundManager.Instance.PlaySE("PushButton");
+                
                 //初期化
                 playerModel.Initialize();
             })
@@ -39,16 +41,18 @@ public class FinalResultPresenter
             {
                 gamePhaseManager.ChangePhase(GamePhaseType.SelectDifficulty);
                 
+                SoundManager.Instance.PlaySE("PushButton");
+                
                 //初期化
                 playerModel.Initialize();
             })
             .AddTo(disposable);
     }
     
+    //ゲームが終わったらここを呼ぶ
     private void FinishFinalResult()
     {
         finalResultView.ShowResult(playerModel.currentMoney.Value);
         UnityroomApiClient.Instance.SendScore(1, playerModel.currentMoney.Value,ScoreboardWriteMode.HighScoreDesc);
-        
     }
 }

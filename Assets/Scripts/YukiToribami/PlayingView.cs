@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 
 public class PlayingView : MonoBehaviour
 {
@@ -14,72 +15,84 @@ public class PlayingView : MonoBehaviour
     [SerializeField] private Button noCheckButton;
     public Button NoCheckButton => noCheckButton;
 
-    /* 情報のテキストの配列 順番はname age gender species haveSpouse */
-    /* followers fuelEfficiency basicSalary */
-    /* workingHours sleepingHours goodMagicType magicCounts */
-    /* posts mileage partyMembers job earnMoney outlays */
-    [SerializeField] private TMP_Text[] infoTexts;
+    /* InfoDisplay内にどんな情報を扱ってるかタグ付けしてあるので、順番は関係なし */
+    [SerializeField] private List<InfoDisplay> allInfoDisplays;
 
-    public void SetDeclaredProfile(Profile declaredProfile)
+    public void UpdateProfile(Profile profile, List<ProfileFieldType> visibleFields, List<ProfileFieldType> highlightedFields, List<ProfileFieldType> updateFields)
     {
-        /* declaredProfileの情報をstring型に全部変換して持つ */
-        string[] infoArray = ConvertProfileToStringArray(declaredProfile);
-
-        // 各情報を対応するテキストに設定
-        for (int i = 0; i < infoTexts.Length; i++)
+        foreach (var display in allInfoDisplays)
         {
-            infoTexts[i].text = infoArray[i];
-            infoTexts[i].color = Color.black; // 初期状態は黒色
+            // もし、今回表示する情報のリストに自分が含まれていたら
+            // ハイライト、情報変更などを処理して表示
+            if (visibleFields.Contains(display.FieldType))
+            {
+                // 情報変更
+                if (updateFields.Contains(display.FieldType))
+                {
+                    display.SetText(GetTextForField(profile, display.FieldType)); // 情報をセット
+                }
+
+                // ハイライトするかどうか
+                if (highlightedFields.Contains(display.FieldType))
+                {
+                    display.SetColor(Color.red);
+                }
+                else
+                {
+                    display.SetColor(Color.black);
+                }
+
+                display.SetActive(true);
+            }
+            else
+            {
+                display.SetActive(false);
+            }
         }
     }
 
-    public void SetTrueProfile(List<int> changeIds, Profile actualProfile)
+    public void RoundInit()
     {
-        /* actualProfileの情報をstring型に全部変換して持つ */
-        string[] infoArray = ConvertProfileToStringArray(actualProfile);
-
-        /* 本当の情報を反映 */
-        foreach (int id in changeIds)
+        foreach (var display in allInfoDisplays)
         {
-            if(infoTexts[id].text != infoArray[id]) // 申告情報と本当の情報が違う場合のみ更新
-            {
-                infoTexts[id].text = infoArray[id];
-                infoTexts[id].color = Color.red; // 変更された情報は赤色にする
-            }
+            display.ShowCheckBox();
         }
     }
 
     public void Initialize()
     {
         moneyText.text = "0";
+        RoundInit();
     }
 
     public void UpdateMoneyDisplay(long money)
     {
-        moneyText.text = money.ToString() + "円";
+        moneyText.text = money.ToString("N0") + "万円"; // カンマをつけるために、N0を指定
     }
 
-    private string[] ConvertProfileToStringArray(Profile profile)
+    private string GetTextForField(Profile profile, ProfileFieldType fieldType)
     {
-        return new string[] {
-            profile.Name,
-            profile.Age.ToString(),
-            profile.Gender.ToString(),
-            profile.Species.ToString(),
-            profile.HaveSpouse ? "いる" : "いない",
-            profile.Followers.ToString(),
-            GetFloatStr(profile.FuelEfficiency),
-            GetFloatStr(profile.BasicSalary) + "万円",
-            GetFloatStr(profile.WorkingHours) + "時間",
-            GetFloatStr(profile.SleepingHours) + "時間",
-            profile.GoodMagicType.ToString(),
-            GetMagicCountsStr(profile.MagicCounts),
-            profile.Posts.ToString(),
-            GetFloatStr(profile.Mileage),
-            GetPartyMembersStr(profile.PartyMembers),
-            profile.Job.ToString(),
-            GetOutlaysStr(profile.Outlays)
-        };
+        switch (fieldType)
+        {
+            case ProfileFieldType.Name: return profile.Name;
+            case ProfileFieldType.Age: return profile.Age.ToString();
+            case ProfileFieldType.Gender: return profile.Gender.ToString();
+            case ProfileFieldType.Species: return profile.Species.ToString();
+            case ProfileFieldType.HaveSpouse: return profile.HaveSpouse ? "いる" : "いない"; // trueなら「いる」、falseなら「いない」
+            case ProfileFieldType.Followers: return profile.Followers.ToString();
+            case ProfileFieldType.FuelEfficiency: return GetFloatStr(profile.FuelEfficiency);
+            case ProfileFieldType.BasicSalary: return GetFloatStr(profile.BasicSalary) + "万円";
+            case ProfileFieldType.WorkingHours: return GetFloatStr(profile.WorkingHours) + "時間";
+            case ProfileFieldType.SleepingHours: return GetFloatStr(profile.SleepingHours) + "時間";
+            case ProfileFieldType.GoodMagicType: return profile.GoodMagicType.ToString();
+            case ProfileFieldType.MagicCounts: return GetMagicCountsStr(profile.MagicCounts);
+            case ProfileFieldType.Posts: return profile.Posts.ToString();
+            case ProfileFieldType.Mileage: return GetFloatStr(profile.Mileage);
+            case ProfileFieldType.PartyMembers: return GetPartyMembersStr(profile.PartyMembers);
+            case ProfileFieldType.Job: return profile.Job.ToString();
+            case ProfileFieldType.Outlays: return GetOutlaysStr(profile.Outlays);
+            default: return "不明";
+        }
     }
 
     private string GetFloatStr(float value)

@@ -4,25 +4,42 @@ using System.Collections.Generic;
 
 public class OpenTrueInformation : MonoBehaviour
 {
-    public Toggle[] checkBoxes; //チェックボックスの配列
-    public Button checkButton; //調査依頼ボタン
+    public GameObject[] checkBoxes; //チェックボックスの配列
+    public Button InvestigateButton; //調査依頼ボタン
+
+
 
     [SerializeField] private PlayingPresenter presenter; //処理するクラスのコンストラクタ
+
+
+    public void OnCheckButton()
+    {
+        CheckSelection();
+    }
 
     //チェックボックスを選択し、調査依頼ボタンを押された時の処理
     public void CheckSelection()
     {
-        List<int> selectID = new List<int>();
+        //送信用リスト
+        List<ProfileFieldType> fieldTypeList = new List<ProfileFieldType>();
 
-        for (int i = 0; i < checkBoxes.Length; i++)
+        foreach (GameObject obj in checkBoxes)
         {
-            if (checkBoxes[i].isOn) //押していたら
+            //InfoDisplayコンポーネントを取得
+            InfoDisplay infoDisplay = obj.GetComponent<InfoDisplay>();
+            if (infoDisplay == null) continue;
+
+            //Toggleの状態を確認
+            Toggle toggle = infoDisplay.CheckBox;
+            if (toggle != null && toggle.isOn)
             {
-                selectID.Add(i); //選択したチェックボックスIDの追加
-                checkBoxes[i].gameObject.SetActive(false); //選択されたチェックボックスを非表示
+                fieldTypeList.Add(infoDisplay.FieldType); //選択されたFieldTypeを追加
+                infoDisplay.HideCheckBox();
             }
+
         }
-        presenter.Investigate(selectID); //情報の再表示
+
+        presenter.Investigate(fieldTypeList); //情報の再表示
 
     }
 

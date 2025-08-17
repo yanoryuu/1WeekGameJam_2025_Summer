@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using R3;
 using System;
 using UnityEngine;
+using System.Linq;
 
 public class PlayingModel
 {
@@ -9,28 +10,61 @@ public class PlayingModel
     private TargetData currentTarget;
     public TargetData CurrentTarget => currentTarget;
 
+    // 現在の難易度
+    private Difficulty currentDifficulty;
+    public Difficulty CurrentDifficulty => currentDifficulty;
+
     // すでに調査した対象のIDリスト
     private HashSet<long> investigatedTargetIds;
     public IReadOnlyCollection<long> InvestigatedTargetIds => investigatedTargetIds;
 
+    /* お金は最終的にPlayerModelで持つ */
     private readonly ReactiveProperty<long> getMoney;
     public ReadOnlyReactiveProperty<long> GetMoney => getMoney;
 
-    public PlayingModel()
+    private readonly TargetDataManager targetDataManager;
+
+    private DifficultySettings difficultySettings;
+
+    public PlayingModel(TargetDataManager targetDataManager, DifficultySettings difficultySettings)
     {
         // 初期化処理
         currentTarget = null;
         investigatedTargetIds = new HashSet<long>();
         getMoney = new ReactiveProperty<long>(0);
+        this.targetDataManager = targetDataManager;
+        this.difficultySettings = difficultySettings;
     }
 
-    public void SetCurrentTarget(TargetData target)
+    public void StartRound(Difficulty difficulty)
     {
-        currentTarget = target;
-        if (target != null)
+        currentDifficulty = difficulty;
+        currentTarget = ChooseTarget();
+        if (currentTarget != null)
         {
-            investigatedTargetIds.Add(target.TargetId);
+            // 調査対象のIDを記録
+            investigatedTargetIds.Add(currentTarget.TargetId);
         }
+        else
+        {
+            Debug.LogWarning("No targets available for the selected difficulty.");
+        }
+    }
+
+    private TargetData ChooseTarget()
+    {
+        // すべてのターゲットを取得
+        IReadOnlyList<TargetData> allTargets = targetDataManager.GetAllTarget();
+        if (allTargets.Count == 0) return null;
+
+        // LINQのWhere句を使い、未調査のターゲットだけを絞り込む
+        var candidates = allTargets
+            .Where(target => !investigatedTargetIds.Contains(target.TargetId))
+            .ToList();
+
+        // ランダムにターゲットを選ぶ
+        int randomIndex = UnityEngine.Random.Range(0, candidates.Count);
+        return candidates[randomIndex];
     }
 
     public void ChangeMoney(long amount)
@@ -54,46 +88,92 @@ public class PlayingModel
         var actualProfile = currentTarget.ActualProfile;
 
         // 同じなら嘘をついていない 異なるなら嘘をついている
-        return !declaredProfile.IsSame(actualProfile);
+        // 難易度に応じて比較するフィールドを制限
+        return !declaredProfile.IsSame(actualProfile, difficultySettings.GetMappingFor(currentDifficulty).containedFields);
     }
 
     /* ターゲットが払った金額と実際に払うべき金額を計算して、さらに払うべき金額を計算する 単位は円 */
     public long CalcAdditionalPay()
     {
-        long paidAmount = calcNeedMoney(currentTarget.DeclaredProfile);
-        long requiredAmount = calcNeedMoney(currentTarget.ActualProfile);
+        long paidAmount = calcNeedMoney(currentTarget.DeclaredProfile, currentDifficulty);
+        long requiredAmount = calcNeedMoney(currentTarget.ActualProfile, currentDifficulty);
 
         // 差額を計算
         return (requiredAmount - paidAmount);
     }
 
     /* 払う必要のある金額を計算する */
-    private long calcNeedMoney(Profile profile)
+    private long calcNeedMoney(Profile profile, Difficulty difficulty)
     {
+        // 税金を宣言
         // 種族税
-        float speciesTax = GetSpeciesTax(profile.Species);
+        float speciesTax = 0;
         // 職業税
-        float jobTax = GetJobTax(profile.Job);
+        float jobTax = 0;
         // 所得税
-        float incomeTax = GetIncomeTax(profile.BasicSalary, profile.Outlays);
+        float incomeTax = 0;
         // 魔法税
-        float magicTax = GetMagicTax(profile.MagicCounts);
+        float magicTax = 0;
         // SNS税
-        float snsTax = GetSnsTax(profile.Followers, profile.Posts);
+        float snsTax = 0;
         // パーティー税
-        float partyTax = GetPartyTax(profile.PartyMembers.Count);
+        float partyTax = 0;
         // 睡眠税
-        float sleepTax = GetSleepingTax(profile.SleepingHours);
+        float sleepTax = 0;
         // 独身税
-        float noSpouseTax = GetNoSpouseTax(profile.HaveSpouse);
+        float noSpouseTax = 0;
         // (逆)年功序列税
-        float ageTax = GetAgeTax(profile.Age);
+        float ageTax = 0;
         // ガソリン税
-        float gasolineTax = GetGasolineTax(profile.Mileage, profile.FuelEfficiency);
+        float gasolineTax = 0;
 
-        // とりあえず全部足して税額とする(単位は円)
+        // 計算すべき税金を取得
+        var applicableTaxes = difficultySettings.GetMappingFor(difficulty).applicatableTaxes;
+
+        // 順番に計算
+        foreach (TaxType tax in applicableTaxes)
+        {
+            switch (tax)
+            {
+                case TaxType.SpeciesTax:
+                    speciesTax = GetSpeciesTax(profile.Species);
+                    break;
+                case TaxType.JobTax:
+                    jobTax = GetJobTax(profile.Job);
+                    break;
+                case TaxType.IncomeTax:
+                    incomeTax = GetIncomeTax(profile.BasicSalary, profile.Outlays);
+                    break;
+                case TaxType.IncomeTaxWithoutOutlays:
+                    incomeTax = GetIncomeTax(profile.BasicSalary, null);
+                    break;
+                case TaxType.MagicTax:
+                    magicTax = GetMagicTax(profile.MagicCounts);
+                    break;
+                case TaxType.SnsTax:
+                    snsTax = GetSnsTax(profile.Followers, profile.Posts);
+                    break;
+                case TaxType.PartyTax:
+                    partyTax = GetPartyTax(profile.PartyMembers.Count);
+                    break;
+                case TaxType.SleepingTax:
+                    sleepTax = GetSleepingTax(profile.SleepingHours);
+                    break;
+                case TaxType.NoSpouseTax:
+                    noSpouseTax = GetNoSpouseTax(profile.HaveSpouse);
+                    break;
+                case TaxType.AgeTax:
+                    ageTax = GetAgeTax(profile.Age);
+                    break;
+                case TaxType.GasolineTax:
+                    gasolineTax = GetGasolineTax(profile.Mileage, profile.FuelEfficiency);
+                    break;
+            }
+        }
+
+        // とりあえず全部足して税額とする(単位は万円)
         float allTax = speciesTax + jobTax + incomeTax + magicTax + snsTax + partyTax + sleepTax + noSpouseTax + ageTax + gasolineTax;
-        return (long)allTax * 10000;
+        return (long)allTax; // 単位を円にするなら10000をかける
     }
 
     /* 種族税 */

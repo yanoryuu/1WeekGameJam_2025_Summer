@@ -27,10 +27,18 @@ public class StartPresenter
     //バインド
     private void Bind()
     {
-        startView.gameStartButtonClicked.Subscribe(_ => gamePhaseManager.ChangePhase(GamePhaseType.Playing))
+        startView.gameStartButtonClicked.Subscribe(_ =>
+            {
+                SoundManager.Instance.PlaySE("PushButton");
+                gamePhaseManager.ChangePhase(GamePhaseType.Playing);
+            })
             .AddTo(disposable);
         
-        startView.settingButtonClicked.Subscribe(_ => gamePhaseManager.ChangePhase(GamePhaseType.Setting))
+        startView.settingButtonClicked.Subscribe(_ =>
+            {
+                SoundManager.Instance.PlaySE("PushButton");
+                gamePhaseManager.ChangePhase(GamePhaseType.Setting);
+            })
             .AddTo(disposable);
     }
 }

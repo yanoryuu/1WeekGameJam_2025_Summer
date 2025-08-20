@@ -1288,7 +1288,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03af24f4f81724a65b533727c1611d1b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  checkBoxes:
+  investigateBoxes:
   - {fileID: 8724542528648934595}
   - {fileID: 7712194272252070525}
   - {fileID: 5073944068136408388}
@@ -1306,7 +1306,6 @@ MonoBehaviour:
   - {fileID: 3932109705110882322}
   - {fileID: 9158288877145632290}
   - {fileID: 2734268291468815681}
-  checkButton: {fileID: 2985740283380651287}
   presenter: {fileID: 5888103125191678928}
 --- !u!1 &675297351056813232
 GameObject:
@@ -9496,7 +9495,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 400, y: 0}
+  m_AnchoredPosition: {x: 400, y: -20}
   m_SizeDelta: {x: 300, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1081375635229274663
@@ -9527,7 +9526,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u5263\u58EB(\u7537)\n\u30B5\u30E9\u30EA\u30FC\u30DE\u30F3(\u5973)\n\u50E7\u4FB6(\u7537)"
+  m_text: "\u5263\u58EB(\u7537)\n\u30B5\u30E9\u30EA\u30FC\u30DE\u30F3(\u5973\u6027)\n\u50E7\u4FB6(\u7537)"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: e3dfcb3a4d08dc849ae386ee03d6c6c5, type: 2}
   m_sharedMaterial: {fileID: 6374080119914349427, guid: e3dfcb3a4d08dc849ae386ee03d6c6c5, type: 2}
@@ -9554,8 +9553,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 32
+  m_fontSizeBase: 32
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18

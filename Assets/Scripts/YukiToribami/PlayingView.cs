@@ -37,10 +37,6 @@ public class PlayingView : MonoBehaviour
                 {
                     display.SetColor(Color.red);
                 }
-                else
-                {
-                    display.SetColor(Color.black);
-                }
 
                 display.SetActive(true);
             }
@@ -56,6 +52,7 @@ public class PlayingView : MonoBehaviour
         foreach (var display in allInfoDisplays)
         {
             display.ShowCheckBox();
+            display.SetColor(Color.black); // 黒に戻す
         }
     }
 

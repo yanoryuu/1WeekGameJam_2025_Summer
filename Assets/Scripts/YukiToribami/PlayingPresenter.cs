@@ -122,7 +122,7 @@ public class PlayingPresenter : MonoBehaviour
     private void Test()
     {
         Initialize(null, null); // test用にnullを渡す
-        ChooseDifficulty(Difficulty.Normal); // 難易度を選択
+        ChooseDifficulty(Difficulty.Hard); // 難易度を選択
         model.ChangeMoney(1000000); // 例としてお金を1000000増やす
         // 例として名前、年齢、性別、フォロワー数を調査
         //Investigate(new List<ProfileFieldType> { ProfileFieldType.Name, ProfileFieldType.Age, ProfileFieldType.Gender, ProfileFieldType.Followers, ProfileFieldType.Posts });
@@ -133,6 +133,9 @@ public class PlayingPresenter : MonoBehaviour
 
     public void Investigate(List<ProfileFieldType> investigateInfos)
     {
+        // 引数がnullまたは空の場合は何もしない
+        if (investigateInfos == null || investigateInfos.Count == 0) return;
+
         // investigateInfosに基づいて本当の情報を表示する
         // 異なる情報&調査した情報の場合ハイライトする
         var differentFields = model.CurrentTarget.DeclaredProfile.GetDifferentFields(model.CurrentTarget.ActualProfile);

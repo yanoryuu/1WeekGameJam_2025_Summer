@@ -32,6 +32,7 @@ public class PlayingPresenter : MonoBehaviour
 
     private void Bind()
     {
+        /* PlayerModelに変更する */
         model.GetMoney
             .Subscribe(view.UpdateMoneyDisplay)
             .AddTo(this);
@@ -55,6 +56,7 @@ public class PlayingPresenter : MonoBehaviour
         if (isLying)
         {
             Debug.Log("Target is lying. You get money!");
+            /* model.C~~ コメントアウトする */
             model.ChangeMoney(model.CalcAdditionalPay());
             resultPresenter?.FinishResearch((int)model.CalcAdditionalPay(), true);
         }
@@ -84,6 +86,7 @@ public class PlayingPresenter : MonoBehaviour
         {
             // 的中の処理
             Debug.Log("Target is not lying. You get bonus!");
+            /* model.C~~ コメントアウトする */
             model.ChangeMoney(AvoidMissBonus);
             resultPresenter?.FinishResearch((int)AvoidMissBonus, true);
         }
@@ -147,6 +150,7 @@ public class PlayingPresenter : MonoBehaviour
         view.UpdateProfile(model.CurrentTarget.ActualProfile, showFields, highlightedFields, investigateInfos);
 
         // 調査した分だけお金を失う
+        /* PlayerModelに変更する */
         model.ChangeMoney(-InvestigateCost * investigateInfos.Count);
     }
     

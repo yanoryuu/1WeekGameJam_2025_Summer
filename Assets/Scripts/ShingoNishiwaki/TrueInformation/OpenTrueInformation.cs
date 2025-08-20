@@ -4,10 +4,7 @@ using System.Collections.Generic;
 
 public class OpenTrueInformation : MonoBehaviour
 {
-    public GameObject[] checkBoxes; //チェックボックスの配列
-    public Button InvestigateButton; //調査依頼ボタン
-
-
+    public GameObject[] investigateBoxes; //調査枠の配列
 
     [SerializeField] private PlayingPresenter presenter; //処理するクラスのコンストラクタ
 
@@ -23,7 +20,7 @@ public class OpenTrueInformation : MonoBehaviour
         //送信用リスト
         List<ProfileFieldType> fieldTypeList = new List<ProfileFieldType>();
 
-        foreach (GameObject obj in checkBoxes)
+        foreach (GameObject obj in investigateBoxes)
         {
             //InfoDisplayコンポーネントを取得
             InfoDisplay infoDisplay = obj.GetComponent<InfoDisplay>();
@@ -31,7 +28,7 @@ public class OpenTrueInformation : MonoBehaviour
 
             //Toggleの状態を確認
             Toggle toggle = infoDisplay.CheckBox;
-            if (toggle != null && toggle.isOn)
+            if (toggle != null && toggle.isOn && toggle.gameObject.activeSelf)
             {
                 fieldTypeList.Add(infoDisplay.FieldType); //選択されたFieldTypeを追加
                 infoDisplay.HideCheckBox();

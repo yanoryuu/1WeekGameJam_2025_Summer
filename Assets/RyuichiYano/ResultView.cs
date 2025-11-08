@@ -18,7 +18,7 @@ public class ResultView : MonoBehaviour
         nextButton.onClick.AddListener(() => nextButtonClicked.OnNext(Unit.Default));
     }
 
-    public void showResult(int score,bool isSuccess,int currentMoney)
+    public void showResult(long score,bool isSuccess,long currentMoney)
     {
         moneyText.text = $"得られた金額:{score}万円";
 

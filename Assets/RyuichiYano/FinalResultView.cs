@@ -20,7 +20,7 @@ public class FinalResultView : MonoBehaviour
         RetryButton.onClick.AddListener(() => RetryButtonClicked.OnNext(Unit.Default));
     }
 
-    public void ShowResult(int finalMoney)
+    public void ShowResult(long finalMoney)
     {
         // まず初期値をセット
         moneyText.text = "最終的に徴収した税金:0円";

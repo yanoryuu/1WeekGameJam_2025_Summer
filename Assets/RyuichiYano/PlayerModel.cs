@@ -2,7 +2,7 @@ using R3;
 
 public class PlayerModel
 {
-    public ReactiveProperty<int> currentMoney { get; private set;} 
+    public ReactiveProperty<long> currentMoney { get; private set;} 
     
     public ReactiveProperty<int> currentTurn { get; private set;}
     
@@ -11,7 +11,7 @@ public class PlayerModel
         Initialize();
     }
 
-    public int ChangeMoney(int money)
+    public long ChangeMoney(long money)
     {
         currentMoney.Value += money;
         return money;
@@ -19,7 +19,7 @@ public class PlayerModel
 
     public void Initialize()
     {
-        currentMoney = new ReactiveProperty<int>();
+        currentMoney = new ReactiveProperty<long>();
         currentTurn = new ReactiveProperty<int>();
         currentMoney.Value = PlayerInitParameter.InitMoney;
         currentTurn.Value = 0;

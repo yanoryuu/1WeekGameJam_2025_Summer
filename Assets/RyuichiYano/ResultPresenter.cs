@@ -19,7 +19,7 @@ public class ResultPresenter
         disposable  = new CompositeDisposable();
     }
 
-    public void FinishResearch(int score, bool isSuccess)
+    public void FinishResearch(long score, bool isSuccess)
     {
         var currentMoney = playerModel.ChangeMoney(score);
         resultView.showResult(score, isSuccess, currentMoney);

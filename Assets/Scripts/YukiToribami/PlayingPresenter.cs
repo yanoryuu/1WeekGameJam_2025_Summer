@@ -3,6 +3,7 @@ using UnityEngine;
 using R3;
 using System.Collections.Generic;
 using System.Linq;
+using System;
 
 public class PlayingPresenter : MonoBehaviour
 {
@@ -59,7 +60,8 @@ public class PlayingPresenter : MonoBehaviour
             Debug.Log("Target is lying. You get money!");
             /* model.C~~ コメントアウトする */
             // model.ChangeMoney(model.CalcAdditionalPay());
-            resultPresenter?.FinishResearch(model.CalcAdditionalPay(), true);
+            // データバグでマイナスになる場合があるので、絶対値を取っておく
+            resultPresenter?.FinishResearch(Math.Abs(model.CalcAdditionalPay()), true);
         }
         // not的中 お金を失う
         else

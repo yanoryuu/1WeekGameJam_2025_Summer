@@ -46,9 +46,7 @@ public class SoundManager : MonoBehaviour
             bgmSource.clip = bgmDict[name];
             bgmSource.loop = true;
             bgmSource.Play();
-            Debug.Log("BGM Play: " + name);
         }
-        Debug.LogWarning("BGM not found: " + name);
     }
 
     public void StopBGM()

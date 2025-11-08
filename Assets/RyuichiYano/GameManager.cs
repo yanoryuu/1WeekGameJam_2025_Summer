@@ -40,7 +40,7 @@ public class GameManager : MonoBehaviour
         
         startPresenter.Initialize();
 
-        finalResultPresenter = new FinalResultPresenter(playerModel, finalResultView, gamePhaseManager);
+        finalResultPresenter = new FinalResultPresenter(playerModel, finalResultView, gamePhaseManager, playingPresenter);
 
         finalResultPresenter.Initialize();
         

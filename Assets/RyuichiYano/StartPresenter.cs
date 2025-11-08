@@ -23,8 +23,10 @@ public class StartPresenter
     public void Initialize()
     {
         disposable = new CompositeDisposable();
-        
+
         Bind();
+        
+        SoundManager.Instance.PlayBGM("DefaultBGM");
     }
 
     //バインド

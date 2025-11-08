@@ -8,14 +8,17 @@ public class FinalResultPresenter
     private FinalResultView finalResultView;
     
     private CompositeDisposable disposable;
-    
+
     private GamePhaseManager gamePhaseManager;
     
-    public FinalResultPresenter(PlayerModel playerModel, FinalResultView finalResultView, GamePhaseManager gamePhaseManager)
+    private PlayingPresenter playingPresenter;
+    
+    public FinalResultPresenter(PlayerModel playerModel, FinalResultView finalResultView, GamePhaseManager gamePhaseManager, PlayingPresenter playingPresenter)
     {
         this.playerModel = playerModel;
         this.finalResultView = finalResultView;
         this.gamePhaseManager = gamePhaseManager;
+        this.playingPresenter = playingPresenter;
     }
 
     public void Initialize()
@@ -38,17 +41,20 @@ public class FinalResultPresenter
         
         finalResultView.RetryButtonClicked.Subscribe(_ =>
             {
-                gamePhaseManager.ChangePhase(GamePhaseType.SelectDifficulty);
                 SoundManager.Instance.PlaySE("PushButton");
                 //初期化
                 playerModel.Initialize();
+                // ゲーム開始
+                playingPresenter.StartWithDefaultDifficulty();
+                gamePhaseManager.ChangePhase(GamePhaseType.Playing);
             })
             .AddTo(disposable);
     }
     
     public void FinishFinalResult()
     {
-        finalResultView.ShowResult(playerModel.currentMoney.Value - PlayerInitParameter.InitMoney); // 差額を表示
-        UnityroomApiClient.Instance.SendScore(1, playerModel.currentMoney.Value,ScoreboardWriteMode.HighScoreDesc);
+        long score = playerModel.currentMoney.Value - PlayerInitParameter.InitMoney;// 差額をスコアとする
+        finalResultView.ShowResult(score);
+        UnityroomApiClient.Instance.SendScore(1, score,ScoreboardWriteMode.HighScoreDesc);
     }
 }

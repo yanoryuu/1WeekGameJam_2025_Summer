@@ -148,6 +148,8 @@ public class PlayingPresenter : MonoBehaviour
 
     public void Investigate(List<ProfileFieldType> investigateInfos)
     {
+        SoundManager.Instance?.PlaySE("PushButton");
+
         // 引数がnullまたは空の場合は何もしない
         if (investigateInfos == null || investigateInfos.Count == 0) return;
 

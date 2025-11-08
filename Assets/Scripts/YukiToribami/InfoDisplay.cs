@@ -11,6 +11,21 @@ public class InfoDisplay : MonoBehaviour
     public ProfileFieldType FieldType => fieldType;
     public Toggle CheckBox => checkBox;
 
+    private void Awake()
+    {
+        // チェックボックスがクリックされたときに音を鳴らすリスナーを追加
+        checkBox.onValueChanged.AddListener(OnClickedCheckBox);
+    }
+
+    private void OnDisable()
+    {
+        // 無効化されたときにチェックボックスをオフにする
+        // そのままだと音が鳴ってしまうので、一旦リスナーを外してからオフにする
+        checkBox.onValueChanged.RemoveListener(OnClickedCheckBox);
+        checkBox.isOn = false;
+        checkBox.onValueChanged.AddListener(OnClickedCheckBox); // リスナーを再度追加
+    }
+
     public void SetText(string text)
     {
         valueText.text = text;
@@ -26,6 +41,11 @@ public class InfoDisplay : MonoBehaviour
         gameObject.SetActive(isActive);
     }
 
+    public void SetToggle(bool isOn)
+    {
+        checkBox.isOn = isOn;
+    }
+
     public void HideCheckBox()
     {
         checkBox.gameObject.SetActive(false);
@@ -34,5 +54,11 @@ public class InfoDisplay : MonoBehaviour
     public void ShowCheckBox()
     {
         checkBox.gameObject.SetActive(true);
+    }
+
+    public void OnClickedCheckBox(bool value)
+    {
+        // チェックボックスがクリックされたときの処理
+        SoundManager.Instance?.PlaySE("PushButton");
     }
 }

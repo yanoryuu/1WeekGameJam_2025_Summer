@@ -15,6 +15,7 @@ public class FinalResultPresenter
     {
         this.playerModel = playerModel;
         this.finalResultView = finalResultView;
+        this.gamePhaseManager = gamePhaseManager;
     }
 
     public void Initialize()
@@ -45,9 +46,9 @@ public class FinalResultPresenter
             .AddTo(disposable);
     }
     
-    private void FinishFinalResult()
+    public void FinishFinalResult()
     {
-        finalResultView.ShowResult(playerModel.currentMoney.Value);
+        finalResultView.ShowResult(playerModel.currentMoney.Value - PlayerInitParameter.InitMoney); // 差額を表示
         UnityroomApiClient.Instance.SendScore(1, playerModel.currentMoney.Value,ScoreboardWriteMode.HighScoreDesc);
     }
 }

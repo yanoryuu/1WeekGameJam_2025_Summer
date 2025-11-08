@@ -13,6 +13,7 @@ public class GameManager : MonoBehaviour
     private FinalResultPresenter finalResultPresenter;
     private SelectDifficultyPresenter selectDifficultyPresenter;
     private SettingPresenter settingPresenter;
+    [SerializeField] private PlayingPresenter playingPresenter;
     
     //Model
     private StartModel startModel;
@@ -35,24 +36,26 @@ public class GameManager : MonoBehaviour
         
         gamePhaseManager.Initialize();
         
-        startPresenter = new StartPresenter(startModel,startView,gamePhaseManager);
+        startPresenter = new StartPresenter(startModel,startView,gamePhaseManager, playingPresenter);
         
         startPresenter.Initialize();
 
-        resultPresenter = new ResultPresenter(resultView, playerModel, gamePhaseManager);
-        
-        resultPresenter.Initialize();
-        
         finalResultPresenter = new FinalResultPresenter(playerModel, finalResultView, gamePhaseManager);
-        
+
         finalResultPresenter.Initialize();
+        
+        resultPresenter = new ResultPresenter(resultView, playerModel, gamePhaseManager, playingPresenter, finalResultPresenter);
+
+        resultPresenter.Initialize();
         
         selectDifficultyPresenter = new SelectDifficultyPresenter(selectDifficultyView, playerModel);
 
         selectDifficultyPresenter.Initialize();
 
         settingPresenter = new SettingPresenter(settingView, gamePhaseManager);
-        
+
         settingPresenter.Initialize();
+
+        playingPresenter.Initialize(playerModel, resultPresenter, gamePhaseManager);
     }
 }

@@ -20,16 +20,16 @@ public class ResultView : MonoBehaviour
 
     public void showResult(long score,bool isSuccess,long currentMoney)
     {
-        moneyText.text = $"得られた金額:{score}万円";
-
         currentMoneyText.text = $"所持金:{currentMoney.ToString()}万円";
         
         if (isSuccess)
         {
+            moneyText.text = $"得られた金額:{score}万円";
             resultSuccessText.text = "成功!";
         }
         else
         {
+            moneyText.text = $"失った金額:{Math.Abs(score)}万円";
             resultSuccessText.text = "失敗";
         }
     }

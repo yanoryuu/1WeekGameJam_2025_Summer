@@ -6,26 +6,27 @@ using System.Linq;
 
 public class PlayingPresenter : MonoBehaviour
 {
-    const long AvoidMissBonus = 100; // ミスを避けた場合のボーナス(不正していない人を調査しなかった場合)
+    const long AvoidMissBonus = 10; // ミスを避けた場合のボーナス(不正していない人を調査しなかった場合)
+    const long MissPenalty = -20; // ミスペナルティ(不正していない人を調査した場合, 不正している人を調査しなかった場合)
+
     const long InvestigateCost = 1; // 1件あたりの調査コスト
     private PlayingModel model;
     private PlayerModel playerModel; // お金などを管理してるモデル
     private ResultPresenter resultPresenter; // 結果を表示するPresenter
+    private GamePhaseManager gamePhaseManager;
     [SerializeField] private PlayingView view;
 
     [SerializeField] private TargetDataManager targetDataManager;
     [SerializeField] private DifficultySettings difficultySettings;
 
-    private SoundManager soundManager;
-
-    public void Initialize(PlayerModel playerModel, ResultPresenter resultPresenter)
+    public void Initialize(PlayerModel playerModel, ResultPresenter resultPresenter, GamePhaseManager gamePhaseManager)
     {
         model = new PlayingModel(targetDataManager, difficultySettings);
         view.Initialize();
 
         this.playerModel = playerModel;
         this.resultPresenter = resultPresenter;
-        soundManager = FindFirstObjectByType<SoundManager>();
+        this.gamePhaseManager = gamePhaseManager;
 
         Bind();
     }
@@ -49,7 +50,7 @@ public class PlayingPresenter : MonoBehaviour
     /* 要編集 ResultPresenterに結果を送る */
     public void OnCheckButtonClicked()
     {
-        soundManager?.PlaySE("PushButton");
+        SoundManager.Instance?.PlaySE("PushButton");
 
         bool isLying = IsTargetLying();
         // チェックして嘘をついていた-> 的中 お金get
@@ -60,26 +61,27 @@ public class PlayingPresenter : MonoBehaviour
             // model.ChangeMoney(model.CalcAdditionalPay());
             resultPresenter?.FinishResearch(model.CalcAdditionalPay(), true);
         }
-        // not的中 life減る
+        // not的中 お金を失う
         else
         {
-            Debug.Log("Target is not lying. You lose life!");
-            resultPresenter?.FinishResearch(0, false);
+            Debug.Log("Target is not lying. You lose money!");
+            resultPresenter?.FinishResearch(MissPenalty, false);
         }
+        gamePhaseManager.ChangePhase(GamePhaseType.Result);
     }
 
     /* 要編集 ResultPresenterに結果を送る */
     public void OnNoCheckButtonClicked()
     {
-        soundManager?.PlaySE("PushButton");
+        SoundManager.Instance?.PlaySE("PushButton");
 
         bool isLying = IsTargetLying();
-        // チェックしなかったけど嘘をついていた-> not的中 life減る
+        // チェックしなかったけど嘘をついていた-> not的中 お金を失う
         if (isLying)
         {
             // not的中の処理
-            Debug.Log("Target is lying. You lose life!");
-            resultPresenter?.FinishResearch(0, false);
+            Debug.Log("Target is lying. You lose money!");
+            resultPresenter?.FinishResearch(MissPenalty, false);
         }
         // 的中 ボーナスget?
         else
@@ -90,6 +92,14 @@ public class PlayingPresenter : MonoBehaviour
             // model.ChangeMoney(AvoidMissBonus);
             resultPresenter?.FinishResearch(AvoidMissBonus, true);
         }
+        gamePhaseManager.ChangePhase(GamePhaseType.Result);
+    }
+
+    /* 難易度を選択せずに開始する処理 */
+    public void StartWithDefaultDifficulty()
+    {
+        // hardで開始
+        ChooseDifficulty(Difficulty.Hard);
     }
 
     /* 難易度を選択したときの処理 */
@@ -97,6 +107,8 @@ public class PlayingPresenter : MonoBehaviour
     {
         // 難易度を指定してラウンドをスタート
         model.StartRound(difficulty);
+        // ターン数を更新
+        playerModel.currentTurn.Value += 1;
         view.RoundInit(); // ラウンドごとの初期化
 
         // 表示および更新するフィールドを取得
@@ -151,7 +163,6 @@ public class PlayingPresenter : MonoBehaviour
 
         // 調査した分だけお金を失う
         /* PlayerModelに変更する */
-        model.ChangeMoney(-InvestigateCost * investigateInfos.Count);
+        playerModel.ChangeMoney(-InvestigateCost * investigateInfos.Count);
     }
-    
 }

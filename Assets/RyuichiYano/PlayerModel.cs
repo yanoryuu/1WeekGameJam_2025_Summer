@@ -14,7 +14,7 @@ public class PlayerModel
     public long ChangeMoney(long money)
     {
         currentMoney.Value += money;
-        return money;
+        return currentMoney.Value;
     }
 
     public void Initialize()

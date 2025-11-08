@@ -20,15 +20,15 @@ public class FinalResultView : MonoBehaviour
         RetryButton.onClick.AddListener(() => RetryButtonClicked.OnNext(Unit.Default));
     }
 
-    public void ShowResult(int finalMoney)
+    public void ShowResult(long finalMoney)
     {
         // まず初期値をセット
-        moneyText.text = "最終的に徴収した税金:0円";
+        moneyText.text = "最終的に徴収した税金:0万円";
 
         // 0 → finalMoney に1秒かけて変化させる
         DOVirtual.Float(0, finalMoney, 1f, value =>
         {
-            moneyText.text = $"最終的に徴収した税金:{value:F0}円";
+            moneyText.text = $"最終的に徴収した税金:{value:F0}万円";
         });
     }
 }

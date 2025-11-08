@@ -6,12 +6,14 @@ public class GameManager : MonoBehaviour
 {
     // Manager
     private GamePhaseManager gamePhaseManager;
-    
+
     // Presenter
     private StartPresenter startPresenter;
     private ResultPresenter resultPresenter;
     private FinalResultPresenter finalResultPresenter;
     private SelectDifficultyPresenter selectDifficultyPresenter;
+    private SettingPresenter settingPresenter;
+    [SerializeField] private PlayingPresenter playingPresenter;
     
     //Model
     private StartModel startModel;
@@ -23,6 +25,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private ResultView resultView;
     [SerializeField] private FinalResultView finalResultView;
     [SerializeField] private SelectDifficultyView selectDifficultyView;
+    [SerializeField] private SettingView settingView;
     public void Awake()
     {
         startModel = new StartModel();
@@ -33,20 +36,26 @@ public class GameManager : MonoBehaviour
         
         gamePhaseManager.Initialize();
         
-        startPresenter = new StartPresenter(startModel,startView,gamePhaseManager);
+        startPresenter = new StartPresenter(startModel,startView,gamePhaseManager, playingPresenter);
         
         startPresenter.Initialize();
 
-        resultPresenter = new ResultPresenter(resultView, playerModel, gamePhaseManager);
-        
-        resultPresenter.Initialize();
-        
-        finalResultPresenter = new FinalResultPresenter(playerModel, finalResultView, gamePhaseManager);
-        
+        finalResultPresenter = new FinalResultPresenter(playerModel, finalResultView, gamePhaseManager, playingPresenter);
+
         finalResultPresenter.Initialize();
         
-        selectDifficultyPresenter = new SelectDifficultyPresenter(selectDifficultyView, playerModel);
+        resultPresenter = new ResultPresenter(resultView, playerModel, gamePhaseManager, playingPresenter, finalResultPresenter);
+
+        resultPresenter.Initialize();
         
+        selectDifficultyPresenter = new SelectDifficultyPresenter(selectDifficultyView, playerModel);
+
         selectDifficultyPresenter.Initialize();
+
+        settingPresenter = new SettingPresenter(settingView, gamePhaseManager);
+
+        settingPresenter.Initialize();
+
+        playingPresenter.Initialize(playerModel, resultPresenter, gamePhaseManager);
     }
 }

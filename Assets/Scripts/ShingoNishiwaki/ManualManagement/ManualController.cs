@@ -38,6 +38,7 @@ public class ManualController : MonoBehaviour
     //次へボタンのページの遷移処理
     public void NextSpread()
     {
+        SoundManager.Instance?.PlaySE("PushButton");
         if (isTurning || currentIndex >= spreads.Length - 1) return;
 
         isTurning = true; //ページめくり中のフラグを立てる
@@ -80,6 +81,7 @@ public class ManualController : MonoBehaviour
     //前へボタンのページの遷移処理
     public void PrevSpread()
     {
+        SoundManager.Instance?.PlaySE("PushButton");
         if (isTurning || currentIndex <= 0) return;
 
         isTurning = true;
@@ -132,12 +134,14 @@ public class ManualController : MonoBehaviour
     //マニュアル表示処理
     public void OpenManual()
     {
+        SoundManager.Instance?.PlaySE("PushButton");
         manual.SetActive(true);
     }
 
     //マニュアル非表示処理
     public void CloseManual()
     {
+        SoundManager.Instance?.PlaySE("PushButton");
         manual.SetActive(false);
     }
 }

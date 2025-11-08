@@ -19,6 +19,8 @@ public class PlayerModel
 
     public void Initialize()
     {
+        currentMoney = new ReactiveProperty<int>();
+        currentTurn = new ReactiveProperty<int>();
         currentMoney.Value = PlayerInitParameter.InitMoney;
         currentTurn.Value = 0;
     }

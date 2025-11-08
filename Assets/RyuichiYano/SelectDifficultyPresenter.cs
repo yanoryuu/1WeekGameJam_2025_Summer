@@ -17,7 +17,7 @@ public class SelectDifficultyPresenter
     
     public void Initialize()
     {
-        disposable.Dispose();
+        disposable?.Dispose();
         disposable  = new CompositeDisposable();
         
         Bind();

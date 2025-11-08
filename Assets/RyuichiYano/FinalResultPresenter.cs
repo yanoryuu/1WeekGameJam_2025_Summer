@@ -19,7 +19,7 @@ public class FinalResultPresenter
 
     public void Initialize()
     {
-        disposable.Dispose();
+        disposable?.Dispose();
         disposable = new CompositeDisposable();
         Bind();
     }

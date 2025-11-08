@@ -15,7 +15,7 @@ public class ResultPresenter
     
     public void Initialize()
     {
-        disposable.Dispose();
+        disposable?.Dispose();
         disposable  = new CompositeDisposable();
     }
 

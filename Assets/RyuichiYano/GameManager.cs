@@ -6,12 +6,13 @@ public class GameManager : MonoBehaviour
 {
     // Manager
     private GamePhaseManager gamePhaseManager;
-    
+
     // Presenter
     private StartPresenter startPresenter;
     private ResultPresenter resultPresenter;
     private FinalResultPresenter finalResultPresenter;
     private SelectDifficultyPresenter selectDifficultyPresenter;
+    private SettingPresenter settingPresenter;
     
     //Model
     private StartModel startModel;
@@ -23,6 +24,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private ResultView resultView;
     [SerializeField] private FinalResultView finalResultView;
     [SerializeField] private SelectDifficultyView selectDifficultyView;
+    [SerializeField] private SettingView settingView;
     public void Awake()
     {
         startModel = new StartModel();
@@ -46,7 +48,11 @@ public class GameManager : MonoBehaviour
         finalResultPresenter.Initialize();
         
         selectDifficultyPresenter = new SelectDifficultyPresenter(selectDifficultyView, playerModel);
-        
+
         selectDifficultyPresenter.Initialize();
+
+        settingPresenter = new SettingPresenter(settingView, gamePhaseManager);
+        
+        settingPresenter.Initialize();
     }
 }
